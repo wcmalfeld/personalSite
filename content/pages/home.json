@@ -9,7 +9,8 @@
     "gap": 30,
     "lip": 45,
     "zone": 10,
-    "photo": { "takeoff": [1110, 805], "landing": [430, 1205], "rider": [815, 560] }
+    "landingSlope": 8,
+    "photo": { "takeoff": [1165, 1146], "landing": [430, 1205], "rider": [815, 560] }
   },
   "throughline": "Software teams, classrooms, bike parks.",
   "throughlineMore": "I like working out how something works, then making it a bit better.",
@@ -33,11 +34,23 @@
       "text": "Mathlete MTB"
     }
   ],
+  "outside": {
+    "title": "Outside",
+    "video": {
+      "src": "assets/site/outside/jump-event.mp4",
+      "poster": "assets/site/outside/jump-event.webp",
+      "alt": "Riders jumping one after another past a huge crowd at a dirt-jump event in the forest"
+    },
+    "photos": [
+      { "src": "assets/site/outside/takeoff-lip.webp", "alt": "Looking down at a pair of shoes at the start of a dirt run-in, with a tall takeoff ahead" },
+      { "src": "assets/site/outside/chairlift.webp", "alt": "A chairlift climbing over bright autumn shrubs and dark pines" }
+    ]
+  },
   "contactTitle": "Working on something interesting?",
   "contactText": "I'd like to hear about it.",
   "todo": [
     "Review the hero photo.",
     "Measure the jump (speed, gap in feet, lip angle), then set jump.measured to true.",
-    "Add teaching, coaching and travel photos to the About page."
+    "Add teaching and coaching photos."
   ]
 }

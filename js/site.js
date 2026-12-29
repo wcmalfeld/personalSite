@@ -226,6 +226,29 @@
     });
   }
 
+  // ---------- silent clips: play while on screen, with a pause button ----------
+  document.querySelectorAll('[data-clip]').forEach(function (box) {
+    var video = box.querySelector('video');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    var wanted = !calm; // false once the visitor pauses it
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'clip-btn';
+    var label = function () { btn.textContent = video.paused ? 'play' : 'pause'; btn.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' the clip'); };
+    var play = function () { var p = video.play(); if (p) p.catch(label); };
+    video.muted = true;
+    video.removeAttribute('controls');
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    btn.addEventListener('click', function () { wanted = video.paused; if (wanted) play(); else video.pause(); });
+    box.appendChild(btn);
+    label();
+    new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) video.pause();
+      else if (wanted) play();
+    }, { threshold: 0.25 }).observe(video);
+  });
+
   function icon(d) {
     return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }

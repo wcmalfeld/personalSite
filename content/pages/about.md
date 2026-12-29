@@ -9,6 +9,11 @@ It started with BMX, and with wanting to know how things work. In high school I 
 
 I still ride, still coach, and still have plenty to work on.
 
+::: pair
+![A mountain bike leaning against a big dirt jump in the sun](assets/site/outside/bike-and-jump.webp)
+![A dirt switchback carved into a golden, grassy mountainside](assets/site/outside/switchback.webp)
+:::
+
 ## Then code
 
 I studied computer science at CU Boulder, then worked in software. I interned at Meadowlark Optics, and went from intern to associate developer at Red Van Workshop, building on Salesforce Commerce Cloud.
@@ -18,6 +23,12 @@ It taught me how real products get built, and how much of the job is understandi
 ## Then a classroom, sort of
 
 From 2024 to 2026 I taught math and physics at [World Class Academy](../work/world-class-academy/), and coached mountain biking in the afternoons. The classroom moved between countries. The students were athletes first, and many had decided math wasn't for them.
+
+::: gallery
+![Jagged mountains glowing pink at sunset above a hillside town](assets/site/outside/town-at-sunset.webp)
+![A dirt road running down through cacti toward a hazy valley](assets/site/outside/cactus-valley.webp)
+![A dusty trail dropping past pine trees toward a valley town](assets/site/outside/green-valley.webp)
+:::
 
 I kept that work up through a stretch of cancer treatment. It taught me a lot about staying calm, solving the problem in front of me, and taking care of the people around me.
 

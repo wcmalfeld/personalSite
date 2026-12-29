@@ -1,15 +1,24 @@
 // The playable jump over the homepage photo. The generator imports the same functions,
 // so the curve in the HTML and the one in the browser always agree.
-// Units are feet and seconds. No air drag, and takeoff and landing are level.
+// Units are feet and seconds. No air drag. The lip and the top of the landing are level, and the
+// landing slopes down from there.
 const G = 32.174;
 const rad = (deg) => (deg * Math.PI) / 180;
 
-export function flight({ gap, lip, zone }, mph) {
+export function flight({ gap, lip, zone, landingSlope = 0 }, mph) {
   const v = (mph * 5280) / 3600;
   const vy = v * Math.sin(rad(lip));
   const distance = (v * v * Math.sin(2 * rad(lip))) / G;
-  const outcome = distance < gap ? 'short' : distance > gap + zone ? 'long' : 'clean';
-  return { mph, v, distance, airtime: (2 * vy) / G, height: (vy * vy) / (2 * G), outcome };
+  // Where the flight path meets the landing: x tan(lip) (1 - x / distance) = -(x - gap) tan(slope).
+  let touchdown = distance;
+  if (distance > gap) {
+    const down = Math.tan(rad(landingSlope));
+    const b = Math.tan(rad(lip)) + down;
+    const a = Math.tan(rad(lip)) / distance;
+    touchdown = (b + Math.sqrt(b * b - 4 * a * gap * down)) / (2 * a);
+  }
+  const outcome = touchdown < gap ? 'short' : touchdown > gap + zone ? 'long' : 'clean';
+  return { mph, v, distance, touchdown, airtime: touchdown / (v * Math.cos(rad(lip))), height: (vy * vy) / (2 * G), outcome };
 }
 
 const heightAt = (jump, f, x) => x * Math.tan(rad(jump.lip)) * (1 - x / f.distance);
@@ -29,17 +38,17 @@ const pt = (p) => p.map((n) => Math.round(n * 10) / 10).join(' ');
 
 // A quadratic Bézier is exactly a parabola when its middle point is where the two end tangents meet.
 export function curve(jump, f) {
-  const mid = f.distance / 2;
-  return `M${pt(project(jump, 0, 0))}Q${pt(project(jump, mid, mid * Math.tan(rad(jump.lip))))} ${pt(project(jump, f.distance, 0))}`;
+  const mid = f.touchdown / 2;
+  return `M${pt(project(jump, 0, 0))}Q${pt(project(jump, mid, mid * Math.tan(rad(jump.lip))))} ${pt(project(jump, f.touchdown, heightAt(jump, f, f.touchdown)))}`;
 }
 
-export const landingZone = (jump) => `M${pt(project(jump, jump.gap, 0))}L${pt(project(jump, jump.gap + jump.zone, 0))}`;
+export const landingZone = (jump) => `M${pt(project(jump, jump.gap, 0))}L${pt(project(jump, jump.gap + jump.zone, -jump.zone * Math.tan(rad(jump.landingSlope || 0))))}`;
 
 const feet = (n) => (Math.round(n) < 1 ? 'less than a foot' : Math.round(n) === 1 ? '1 foot' : `${Math.round(n)} feet`);
 
 export function verdict(jump, f) {
-  if (f.outcome === 'short') return `Short by ${feet(jump.gap - f.distance)}.`;
-  if (f.outcome === 'long') return `Too long by ${feet(f.distance - jump.gap - jump.zone)}.`;
+  if (f.outcome === 'short') return `Short by ${feet(jump.gap - f.touchdown)}.`;
+  if (f.outcome === 'long') return `Too long by ${feet(f.touchdown - jump.gap - jump.zone)}.`;
   return 'Clean.';
 }
 export const stats = (f) => `${f.airtime.toFixed(1)} s in the air, ${Math.round(f.height)} ft up.`;
@@ -49,7 +58,7 @@ export function working(jump, f) {
   return {
     speed: `v = ${f.mph} mph = ${v} ft/s`,
     distance: `v² × sin(2 × ${jump.lip}°) ÷ g = ${f.distance.toFixed(1)} ft`,
-    airtime: `2 × v × sin(${jump.lip}°) ÷ g = ${f.airtime.toFixed(2)} s`,
+    airtime: `${f.touchdown.toFixed(1)} ft ÷ (v × cos(${jump.lip}°)) = ${f.airtime.toFixed(2)} s`,
     height: `(v × sin(${jump.lip}°))² ÷ 2g = ${f.height.toFixed(1)} ft`,
   };
 }
@@ -64,7 +73,7 @@ function start(root) {
   let frame = 0;
 
   const place = (f, t) => {
-    const x = (t / f.airtime) * f.distance;
+    const x = (t / f.airtime) * f.touchdown;
     const [cx, cy] = project(jump, x, heightAt(jump, f, x));
     dot.setAttribute('cx', cx);
     dot.setAttribute('cy', cy);

@@ -175,6 +175,17 @@ h2 { font-size: 21px; }
 .facts dd { margin: 0; }
 @media (max-width: 760px) { .thread { grid-template-columns: minmax(0, 1fr); } .thread figure img { width: 96px; height: 96px; } }
 
+/* ---------- outside: a 16:9 clip and 3:4 photos, all the same height ---------- */
+.outside-title { font-size: 21px; margin-bottom: 20px; }
+.outside { display: grid; grid-template-columns: 1.7778fr .75fr .75fr; gap: 8px; }
+.outside img, .outside video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+.outside img { aspect-ratio: 3 / 4; }
+.outside-clip { position: relative; }
+.outside-clip video { aspect-ratio: 16 / 9; }
+.clip-btn { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font: 14px var(--f-mono); cursor: pointer; }
+.clip-btn:hover { background: var(--moss); }
+@media (max-width: 760px) { .outside { grid-template-columns: 1fr 1fr; } .outside-clip { grid-column: 1 / -1; } }
+
 /* ---------- contact + footer ---------- */
 .contact-band { padding: 0 0 var(--space); }
 .contact-band .wrap > div { border-top: 1px solid var(--line); padding-top: 28px; }

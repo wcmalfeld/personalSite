@@ -27,7 +27,7 @@ function jumpControls(jump) {
   return `<div class="jump" data-jump="${a(JSON.stringify(jump))}" hidden>
       <div class="jump-row">
         <label for="jump-speed">Would you clear it?</label>
-        <input id="jump-speed" type="range" min="14" max="28" step="1" value="${jump.mph}">
+        <input id="jump-speed" type="range" min="14" max="26" step="1" value="${jump.mph}">
         <span class="jump-mph" data-mph>${jump.mph} mph</span>
       </div>
       <p class="jump-result"><strong data-verdict>${verdict(jump, f)}</strong> <span data-stats>${stats(f)}</span></p>
@@ -35,11 +35,11 @@ function jumpControls(jump) {
         <summary>show the math</summary>
         <dl>
           ${row('Speed', 'speed')}
-          ${row('Distance', 'distance')}
+          ${row('Lip to lip', 'distance')}
           ${row('Air time', 'airtime')}
           ${row('Height', 'height')}
         </dl>
-        <p>A ${jump.gap}-foot gap and a ${jump.lip}&deg; lip, with ${jump.zone} feet of good landing. It ignores air drag and treats takeoff and landing as level. The camera is looking along the jump, so the curve looks steeper than it is.</p>
+        <p>A ${jump.gap}-foot gap and a ${jump.lip}&deg; lip, with ${jump.zone} feet of good landing. It ignores air drag, and puts the lip and the top of the landing at the same height. The camera is looking along the jump, so the curve looks steeper than it is.</p>
       </details>
       ${jump.measured ? '' : '<p class="jump-note">Example numbers. The real jump hasn&rsquo;t been measured yet.</p>'}
     </div>`;
@@ -94,6 +94,17 @@ const pageHead = (title, intro, extra = '') => `<div class="page-head">
   </div>
 </div>`;
 
+// A silent clip and a few photos in one row. js/site.js plays the clip while it's on screen.
+const outsideBand = ({ title, video, photos }) => `<section class="band" aria-labelledby="outside-title">
+  <div class="wrap">
+    <h2 class="outside-title" id="outside-title">${t(title)}</h2>
+    <div class="outside">
+      ${video ? `<div class="outside-clip" data-clip><video src="${a(video.src)}" poster="${a(video.posterImg.path || video.poster)}" width="${video.posterImg.width}" height="${video.posterImg.height}" aria-label="${a(video.alt)}" preload="none" muted loop playsinline controls></video></div>` : ''}
+      ${photos.map((p) => picture(p.img, '', p.alt)).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+
 // ---------- home ----------
 export function homePage(site, { projects, home }) {
   const featured = projects.filter((p) => p.featured).slice(0, 6);
@@ -133,6 +144,8 @@ export function homePage(site, { projects, home }) {
     </div>
   </div>
 </section>
+
+${home.outside ? outsideBand(home.outside) : ''}
 
 ${contactBand(site, home)}`;
   const url = `${site.siteUrl}/`;

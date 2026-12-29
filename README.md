@@ -61,6 +61,6 @@ The lime curve on the homepage hero is drawn to fit that exact photo. If you rep
 
 The slider under the hero photo is `js/jump.js`; its numbers are `jump` in `content/pages/home.json`.
 
-- `gap` and `zone` are in feet, `lip` in degrees, `mph` is the starting speed. The starting speed has to land clean.
+- `gap` and `zone` are in feet, `lip` and `landingSlope` in degrees, `mph` is the starting speed. The starting speed has to land clean.
 - `photo` marks the takeoff, the landing and the rider, in pixels of the 1179 x 1474 hero photo.
 - Set `measured` to `true` once the numbers are real. That removes the "Example numbers" line.

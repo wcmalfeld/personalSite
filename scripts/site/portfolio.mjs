@@ -104,6 +104,12 @@ export function loadPortfolio({ root, includeDrafts = false }) {
   const home = json('home');
   if (home.heroImage) home.hero = image(home.heroImage, '', 'content/pages/home.json');
   if (home.portrait) home.portraitImg = image(home.portrait, '', 'content/pages/home.json');
+  if (home.outside) {
+    const where = 'content/pages/home.json';
+    const { video, photos } = home.outside;
+    if (video && !existsSync(join(root, video.src))) errors.push(`${where}: video not found: ${video.src}`);
+    home.outside = { ...home.outside, video: video && { ...video, posterImg: image(video.poster, '', where) }, photos: (photos || []).map((p) => ({ ...p, img: image(p.src, '', where) })) };
+  }
   const resume = json('resume');
   if (resume.pdf && !existsSync(join(root, resume.pdf))) errors.push(`content/pages/resume.json: pdf not found: ${resume.pdf}`);
   const about = md('about');

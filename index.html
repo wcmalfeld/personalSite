@@ -52,15 +52,15 @@
   <div class="hero-photo">
     <img src="assets/site/ride-jump.webp" srcset="assets/site/ride-jump-800.webp 800w, assets/site/ride-jump.webp 1179w" sizes="(max-width: 860px) 100vw, 46vw" alt="A mountain biker laid out sideways in mid-air above a dirt jump, with a dark pine forest behind" width="1179" height="1474" fetchpriority="high" decoding="async">
     <svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="arc-zone" d="M430 1205L203.3 1338.3"/>
-      <path class="arc-path" d="M1110 805Q743.3 150.4 376.5 1236.5" pathLength="1"/>
+      <path class="arc-zone" d="M430 1205L185 1332.8"/>
+      <path class="arc-path" d="M1165 1146Q763.9 -81.7 362.9 1240" pathLength="1"/>
       <circle class="arc-dot" r="13"/>
     </svg>
   </div>
-  <div class="jump" data-jump="{&quot;measured&quot;:false,&quot;mph&quot;:22,&quot;gap&quot;:30,&quot;lip&quot;:45,&quot;zone&quot;:10,&quot;photo&quot;:{&quot;takeoff&quot;:[1110,805],&quot;landing&quot;:[430,1205],&quot;rider&quot;:[815,560]}}" hidden>
+  <div class="jump" data-jump="{&quot;measured&quot;:false,&quot;mph&quot;:22,&quot;gap&quot;:30,&quot;lip&quot;:45,&quot;zone&quot;:10,&quot;landingSlope&quot;:8,&quot;photo&quot;:{&quot;takeoff&quot;:[1165,1146],&quot;landing&quot;:[430,1205],&quot;rider&quot;:[815,560]}}" hidden>
       <div class="jump-row">
         <label for="jump-speed">Would you clear it?</label>
-        <input id="jump-speed" type="range" min="14" max="28" step="1" value="22">
+        <input id="jump-speed" type="range" min="14" max="26" step="1" value="22">
         <span class="jump-mph" data-mph>22 mph</span>
       </div>
       <p class="jump-result"><strong data-verdict>Clean.</strong> <span data-stats>1.4 s in the air, 8 ft up.</span></p>
@@ -68,11 +68,11 @@
         <summary>show the math</summary>
         <dl>
           <div><dt>Speed</dt><dd data-work="speed">v = 22 mph = 32.3 ft/s</dd></div>
-          <div><dt>Distance</dt><dd data-work="distance">v² × sin(2 × 45°) ÷ g = 32.4 ft</dd></div>
-          <div><dt>Air time</dt><dd data-work="airtime">2 × v × sin(45°) ÷ g = 1.42 s</dd></div>
+          <div><dt>Lip to lip</dt><dd data-work="distance">v² × sin(2 × 45°) ÷ g = 32.4 ft</dd></div>
+          <div><dt>Air time</dt><dd data-work="airtime">32.7 ft ÷ (v × cos(45°)) = 1.43 s</dd></div>
           <div><dt>Height</dt><dd data-work="height">(v × sin(45°))² ÷ 2g = 8.1 ft</dd></div>
         </dl>
-        <p>A 30-foot gap and a 45&deg; lip, with 10 feet of good landing. It ignores air drag and treats takeoff and landing as level. The camera is looking along the jump, so the curve looks steeper than it is.</p>
+        <p>A 30-foot gap and a 45&deg; lip, with 10 feet of good landing. It ignores air drag, and puts the lip and the top of the landing at the same height. The camera is looking along the jump, so the curve looks steeper than it is.</p>
       </details>
       <p class="jump-note">Example numbers. The real jump hasn&rsquo;t been measured yet.</p>
     </div>
@@ -142,6 +142,17 @@
         <div><dt>Founded</dt><dd>Mathlete MTB</dd></div>
       </dl>
       <p><a class="link" href="about/">More about me</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="outside-title">
+  <div class="wrap">
+    <h2 class="outside-title" id="outside-title">Outside</h2>
+    <div class="outside">
+      <div class="outside-clip" data-clip><video src="assets/site/outside/jump-event.mp4" poster="assets/site/outside/jump-event.webp" width="960" height="540" aria-label="Riders jumping one after another past a huge crowd at a dirt-jump event in the forest" preload="none" muted loop playsinline controls></video></div>
+      <img src="assets/site/outside/takeoff-lip.webp" alt="Looking down at a pair of shoes at the start of a dirt run-in, with a tall takeoff ahead" width="720" height="960" loading="lazy" decoding="async">
+      <img src="assets/site/outside/chairlift.webp" alt="A chairlift climbing over bright autumn shrubs and dark pines" width="720" height="960" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
