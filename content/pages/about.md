@@ -5,7 +5,7 @@ intro: I'm a software engineer by training, an educator by experience, and a mou
 
 ## Bikes came first
 
-It started with BMX, and with wanting to know how things work. In high school I raced cross-country, then found my way into downhill. At the University of Colorado Boulder I spent two years on the downhill team's A Team.
+It started with BMX, and with wanting to know how things work. In high school I raced cross-country, then found my way into downhill. At the University of Colorado Boulder I spent two years on the downhill team.
 
 I still ride, still coach, and still have plenty to work on.
 

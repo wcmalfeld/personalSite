@@ -10,7 +10,7 @@
     { "dates": "Fall 2021", "role": "Software Engineer Intern", "org": "Meadowlark Optics" }
   ],
   "education": [
-    { "dates": "May 2023", "role": "B.A. Computer Science", "org": "University of Colorado Boulder", "note": "CU Boulder Downhill Mountain Bike A Team, two years." }
+    { "dates": "May 2023", "role": "B.A. Computer Science", "org": "University of Colorado Boulder", "note": "CU Boulder Downhill Mountain Bike Team, two years." }
   ],
   "skills": [
     { "name": "Web applications", "items": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML & CSS", "PostgreSQL", "Supabase"] },
