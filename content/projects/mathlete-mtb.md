@@ -53,11 +53,7 @@ There are six courses, from Algebra 1 to Physics, organized into 59 units and 27
 
 ## Coaching
 
-I also teach one-on-one. Sessions run over video with a shared whiteboard, and they tend to look like this.
-
-::: wide
-![Will on video above a shared whiteboard, working through a jump problem: horizontal and vertical velocity, peak height, landing time and landing distance](coaching-session.webp "Working out a jump: launch speed, peak height, and whether you come up short")
-:::
+I also teach one-on-one. Sessions run over video with a shared whiteboard.
 
 ## Where it's going
 
