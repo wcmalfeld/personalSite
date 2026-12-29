@@ -8,7 +8,6 @@ intro: What I'm working on, thinking about, and doing outside at the moment.
 
 - **[Mathlete MTB](../work/mathlete-mtb/):** product development, and pilot work with World Class Academy.
 - **[University Bicycles](../work/university-bicycles/):** employee training and bike comparison tools.
-- **Energy Innovations:** a software engagement. More when there's something to share.
 
 ## Exploring
 
