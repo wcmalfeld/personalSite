@@ -11,8 +11,8 @@ categories: [AI & Automation, Education, Software]
 technologies: [HTML, CSS & JavaScript, Claude API]
 featured: true
 order: 5
-coverImage: prototype.webp
-coverAlt: The Lesson Differentiation Engine, with a subject, learning objective and student profile on the left and space for three generated lessons on the right
+coverImage: assets/work/mathlete-mtb/coaching-session.webp
+coverAlt: "Will teaching over video above a shared whiteboard, working through the speed, height and landing distance of a jump"
 externalLinks:
   - "Source and write-up on GitHub | https://github.com/wcmalfeld/Lesson-Differentiation"
 visibility: public
