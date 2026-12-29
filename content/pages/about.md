@@ -25,7 +25,7 @@ It taught me how real products get built, and how much of the job is understandi
 From 2024 to 2026 I taught math and physics at [World Class Academy](../work/world-class-academy/), and coached mountain biking in the afternoons. The classroom moved between countries. The students were athletes first, and many had decided math wasn't for them.
 
 ::: gallery
-![Jagged mountains glowing pink at sunset above a hillside town](assets/site/outside/town-at-sunset.webp)
+![A row of old army-green trucks parked under pine trees](assets/site/outside/shuttle-trucks.webp)
 ![A dirt road running down through cacti toward a hazy valley](assets/site/outside/cactus-valley.webp)
 ![A dusty trail dropping past pine trees toward a valley town](assets/site/outside/green-valley.webp)
 :::
