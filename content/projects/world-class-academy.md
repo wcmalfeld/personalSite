@@ -13,15 +13,21 @@ startDate: Mar 2024
 endDate: Jun 2026
 featured: true
 order: 3
+coverImage: mountains-at-sunset.webp
+coverAlt: Jagged mountains glowing pink at sunset above a hillside town
 visibility: public
 contentStatus: ready
 todo:
   - Review the title and dates.
   - Add course details.
-  - Add photos.
+  - Add a teaching or coaching photo.
 ---
 
 At World Class Academy I taught math and physics, coached mountain biking, and mentored students whose lives revolve around sport and travel. It was an unconventional classroom: lessons by day, downhill by afternoon, in several countries.
+
+::: wide
+![Jagged mountains glowing pink at sunset above a hillside town](mountains-at-sunset.webp)
+:::
 
 ## Teaching and riding, together
 
