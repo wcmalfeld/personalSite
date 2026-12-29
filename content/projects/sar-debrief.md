@@ -11,6 +11,8 @@ categories: [AI & Automation, Software]
 technologies: [Node.js, Express, SQLite, JavaScript]
 featured: true
 order: 6
+coverImage: new-mission.webp
+coverAlt: "SAR Debrief's Start a new mission form, filled in for a missing hiker near Queenstown, New Zealand, with 7 expected volunteers"
 externalLinks:
   - "Source on GitHub | https://github.com/wcmalfeld/SAR"
 visibility: public

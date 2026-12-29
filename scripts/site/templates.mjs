@@ -31,26 +31,25 @@ function projectCard(p, root) {
       </li>`;
 }
 
-function projectRow(p, root, { thumb = false } = {}) {
+function projectRow(p, root) {
   const href = projectHref(p, root);
   const name = `<span class="glyph" aria-hidden="true">&gt;</span>${t(p.title)}`;
-  const showThumb = thumb && p.cover;
-  return `<li class="proj${showThumb ? ' proj--thumb' : ''}${href ? ' proj--link' : ''}" data-cats="${a(filterKeys(p))}">
+  return `<li class="proj${p.cover ? ' proj--thumb' : ''}${href ? ' proj--link' : ''}" data-cats="${a(filterKeys(p))}">
         <div>
           ${flag(p)}<div class="proj-line"><h3>${href ? `<a class="proj-title" href="${a(href)}">${name}</a>` : name}</h3>${status(p)}</div>
           <p class="proj-summary">${t(p.shortDescription)}${!p.page && href ? ` <span class="more">on ${new URL(href).hostname} &#8599;</span>` : ''}</p>
         </div>
-        ${showThumb ? `<div class="proj-thumb">${picture(p.cover, root, '', { sizes: '200px' })}</div>` : ''}
+        ${p.cover ? `<div class="proj-thumb">${picture(p.cover, root, '', { sizes: '(max-width: 600px) 100vw, 200px' })}</div>` : ''}
       </li>`;
 }
 
 // The first two featured projects get cards; everything after them is a row.
 const FLAGSHIPS = 2;
-const projectGroup = (featured, root, options) => `<ul class="card-grid" data-group>
+const projectGroup = (featured, root) => `<ul class="card-grid" data-group>
       ${featured.slice(0, FLAGSHIPS).map((p) => projectCard(p, root)).join('\n      ')}
     </ul>
     ${featured.length > FLAGSHIPS ? `<ul class="proj-list" data-group>
-      ${featured.slice(FLAGSHIPS).map((p) => projectRow(p, root, options)).join('\n      ')}
+      ${featured.slice(FLAGSHIPS).map((p) => projectRow(p, root)).join('\n      ')}
     </ul>` : ''}`;
 
 const contactBand = (site, home) => `<section class="contact-band" aria-labelledby="contact-title">
@@ -135,12 +134,12 @@ export function workPage(site, { projects, home }) {
     <p class="visually-hidden" role="status" data-filter-status></p>
     <section aria-labelledby="main-title">
       <h2 class="group-title" id="main-title"><span class="hash" aria-hidden="true"># </span>Case studies</h2>
-      ${projectGroup(main, root, { thumb: true })}
+      ${projectGroup(main, root)}
     </section>
     ${small.length ? `<section aria-labelledby="small-title">
       <h2 class="group-title" id="small-title"><span class="hash" aria-hidden="true"># </span>Smaller builds</h2>
       <ul class="proj-list">
-        ${small.map((p) => projectRow(p, root, { thumb: true })).join('\n        ')}
+        ${small.map((p) => projectRow(p, root)).join('\n        ')}
       </ul>
     </section>` : ''}
   </div>

@@ -139,7 +139,7 @@ h2 { font-size: 21px; }
 .status--completed::before { border-radius: 0; }
 .status--experiment { color: var(--amber); }
 .status--experiment::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-@media (max-width: 600px) { .proj--thumb { display: block; } .proj-thumb { display: none; } .proj .status { margin-left: calc(1ch + 10px); } .card-body { padding: 18px; } }
+@media (max-width: 600px) { .proj--thumb { display: block; } .proj-thumb { margin-top: 14px; } .proj .status { margin-left: calc(1ch + 10px); } .card-body { padding: 18px; } }
 
 /* ---------- throughline ---------- */
 .thread { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px clamp(32px, 4vw, 56px); align-items: start; }

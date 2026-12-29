@@ -44,6 +44,10 @@ Associates chat with a simulated customer who has a budget, a goal, and a few de
 
 Scoring follows written rules, so the same conversation always earns the same result. It rewards listening and honest fit. Recommending a pricier bike never earns more.
 
+::: wide
+![A practice debrief scoring 53 of 100, split into four areas, with what to work on next, what went well and what the associate could have asked](practice-debrief.webp "The debrief after a practice conversation. The person and results shown are made up.")
+:::
+
 ::: pair
 ![A practice conversation on a phone: the associate asks Riley's name, then where Riley plans to ride](phone-conversation.webp "Practice on a phone")
 ![The learning roadmap on a phone, with one of six categories complete](phone-roadmap.webp "The roadmap on a phone")
