@@ -5,7 +5,7 @@ excerpt: A working reference for the writing section — every kind of photograp
 date: 2026-09-10
 category: Field Notes
 tags: [example, photography, formatting]
-status: published
+status: draft
 cover: cover.svg
 coverAlt: Placeholder landscape image in gold contour lines
 coverCaption: The cover image sits at the top of the essay and on its card.

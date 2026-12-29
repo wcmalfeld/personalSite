@@ -1,13 +1,14 @@
 {
   "name": "willmalfeld-site",
   "private": true,
-  "description": "willmalfeld.com — static site with a Markdown-powered writing section",
+  "description": "willmalfeld.com — static portfolio and writing, generated from content/",
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "node scripts/writing/build.mjs build",
     "dev": "node scripts/writing/build.mjs serve",
     "check": "node scripts/writing/build.mjs check",
+    "todo": "node scripts/writing/build.mjs todo",
     "test": "node --test tests/"
   }
 }

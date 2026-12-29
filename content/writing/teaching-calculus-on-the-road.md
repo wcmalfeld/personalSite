@@ -5,7 +5,7 @@ excerpt: Notes on running a classroom out of a van, across eight countries, with
 date: 2026-09-28
 category: Teaching & Learning
 tags: [teaching, mathematics, travel]
-status: published
+status: draft
 cover: cover.svg
 coverAlt: Placeholder portrait image with blue contour lines
 coverCaption: Placeholder cover — replace with your own photograph.

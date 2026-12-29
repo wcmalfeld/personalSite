@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" fill="#17191A">
+  <rect width="1200" height="750" fill="#E8DCC6"/>
+  <g fill="none" stroke="#17191A" stroke-opacity=".13" stroke-width="2"><path d="M-20 640C180 520 300 700 520 600S900 470 1220 590"/><path d="M-20 560C190 440 320 620 530 520S900 390 1220 510"/><path d="M-20 200C190 90 320 260 530 160S900 40 1220 150"/><path d="M-20 120C190 10 320 180 530 80S900 -40 1220 70"/></g>
+  <g fill="none" stroke="#17191A" stroke-width="4"><path d="M420 160C560 160 560 375 690 375M420 375H690M420 590C560 590 560 375 690 375"/></g>
+  <g id="v"><rect x="80" y="70" width="340" height="180" rx="6" fill="#FBFAF6"/><text x="108" y="112">Volunteer A</text><path d="M108 144H380M108 174H340" stroke="#B9B6AC" stroke-width="8"/><path d="M108 210H290" stroke="#17191A" stroke-width="8"/></g>
+  <g><rect x="80" y="285" width="340" height="180" rx="6" fill="#FBFAF6"/><text x="108" y="327">Volunteer B</text><path d="M108 359H350M108 389H384" stroke="#B9B6AC" stroke-width="8"/><path d="M108 425H290" stroke="#17191A" stroke-width="8"/></g>
+  <g><rect x="80" y="500" width="340" height="180" rx="6" fill="#FBFAF6"/><text x="108" y="542">Volunteer C</text><path d="M108 574H370M108 604H310" stroke="#B9B6AC" stroke-width="8"/><path d="M108 640H230" stroke="#D2452B" stroke-width="8"/></g>
+  <rect x="690" y="130" width="430" height="490" rx="6" fill="#17191A"/>
+  <g fill="#F4F2EC"><text x="726" y="186" font-size="28">One debrief</text></g>
+  <path d="M726 230H1080M726 264H1040M726 298H1066M726 332H960" stroke="#6E736B" stroke-width="8"/>
+  <rect x="726" y="380" width="358" height="130" fill="none" stroke="#C9F23A" stroke-width="3"/>
+  <text x="750" y="424" fill="#C9F23A">Accounts differ</text><path d="M750 454H1030M750 482H960" stroke="#6E736B" stroke-width="8"/>
+  <text x="726" y="572" fill="#F4F2EC" font-size="22">Mission lead reviews</text>
+</svg>

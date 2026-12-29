@@ -19,7 +19,7 @@ writing/                      GENERATED — don't edit by hand
 
 ```sh
 npm run dev      # preview at http://localhost:4000/writing/ — drafts included, refresh to see edits
-npm run build    # regenerate writing/, sitemap.xml, feed, 404 page, redirects
+npm run build    # regenerate every page, sitemap.xml, feed, 404 page, redirects
 npm run check    # confirm everything is built and no internal links are broken
 git add -A && git commit -m "New essay: …" && git push    # GitHub Pages publishes it
 ```

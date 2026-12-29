@@ -175,9 +175,8 @@ export function relatedTo(article, articles, n = 3) {
     .map((p) => p.x);
 }
 
-const RECENT = /(<!-- recent-writing:start -->)[\s\S]*?(<!-- recent-writing:end -->)/;
-
-export function buildFiles({ root, site, articles }) {
+// `pages` lists the portfolio URLs to include in the sitemap.
+export function buildFiles({ site, articles, pages }) {
   // `articles` only contains drafts in the local preview, where they're shown with a Draft flag.
   const files = new Map();
   const published = articles.filter((x) => !x.draft);
@@ -187,17 +186,15 @@ export function buildFiles({ root, site, articles }) {
     files.set(`writing/${article.slug}/index.html`, tpl.articlePage(site, article, relatedTo(article, articles)));
   }
   files.set('writing/feed.xml', tpl.feed(site, published));
-  // The homepage is hand-written; only the block between its recent-writing markers is generated.
-  const home = root && existsSync(join(root, 'index.html')) ? readFileSync(join(root, 'index.html'), 'utf8') : '';
-  if (RECENT.test(home)) files.set('index.html', home.replace(RECENT, (_, start, end) => `${start}\n${tpl.homeRecent(site, published)}\n${end}`));
-  files.set('sitemap.xml', tpl.sitemap(site, published));
+  files.set('sitemap.xml', tpl.sitemap(site, published, pages));
   files.set('robots.txt', tpl.robots(site));
   files.set('404.html', tpl.notFoundPage(site));
 
   const redirects = { ...site.redirects };
   for (const article of published) for (const alias of article.aliases) redirects[alias.replace(/^\//, '')] = `writing/${article.slug}/`;
   for (const [from, to] of Object.entries(redirects)) {
-    files.set(from.endsWith('/') ? `${from}index.html` : from, tpl.redirectPage(site, from.endsWith('/') ? `${from}index.html` : from, to));
+    const file = from.endsWith('/') ? `${from}index.html` : from;
+    if (!files.has(file)) files.set(file, tpl.redirectPage(site, file, to)); // never cover a real page
   }
   return files;
 }

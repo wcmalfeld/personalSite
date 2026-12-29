@@ -1,9 +1,10 @@
 {
   "siteUrl": "https://www.willmalfeld.com",
   "author": "Will Malfeld",
-  "authorRole": "Software Engineer · Educator · Mountain Bike Coach",
+  "authorRole": "Software engineer, educator, and mountain biker",
   "authorImage": "assets/will.jpg",
-  "defaultShareImage": "assets/will.jpg",
+  "defaultShareImage": "assets/site/share.jpg",
+  "shareImageAlt": "Will Malfeld: I build things at the intersection of code, learning, and the outdoors",
 
   "publication": {
     "eyebrow": "Writing",
@@ -14,8 +15,8 @@
 
   "contact": {
     "email": "wcmalfeld@gmail.com",
-    "phone": "719-205-5531",
     "linkedin": "https://www.linkedin.com/in/will-malfeld-683378200/",
+    "github": "https://github.com/wcmalfeld",
     "location": "Boulder, Colorado"
   },
 
@@ -31,6 +32,10 @@
   ],
 
   "redirects": {
-    "blog.html": "writing/"
+    "blog.html": "writing/",
+    "blog/teaching-calculus-on-the-road.html": "writing/",
+    "writing/teaching-calculus-on-the-road/": "writing/",
+    "writing/how-this-notebook-works/": "writing/",
+    "writing/untitled-ride-report/": "writing/"
   }
 }

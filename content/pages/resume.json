@@ -1,0 +1,28 @@
+{
+  "summary": "Software engineer and educator. I build web applications and learning tools, and I'm comfortable taking a project from a loosely defined problem to something people use.",
+  "current": [
+    { "role": "Founder", "org": "Mathlete MTB", "note": "Math and physics learning platform and coaching built around mountain biking.", "link": "work/mathlete-mtb/" },
+    { "role": "Software developer, client project", "org": "University Bicycles", "note": "Employee-training and product-discovery web app.", "link": "work/university-bicycles/" },
+    { "role": "Software, client engagement", "org": "Energy Innovations", "note": "In progress." }
+  ],
+  "experience": [
+    { "dates": "Mar 2024 – Jun 2026", "role": "Physics & Mathematics Instructor", "org": "World Class Academy", "note": "Also mountain bike coach and mentor. Taught math and physics to student-athletes at a traveling academy.", "link": "work/world-class-academy/" },
+    { "dates": "Mar 2021 – Oct 2023", "role": "Associate SFCC Software Developer", "org": "Red Van Workshop", "note": "Salesforce Commerce Cloud development. Started as an intern and moved into the associate role." },
+    { "dates": "Fall 2021", "role": "Software Engineer Intern", "org": "Meadowlark Optics" }
+  ],
+  "education": [
+    { "dates": "May 2023", "role": "B.A. Computer Science", "org": "University of Colorado Boulder", "note": "CU Boulder Downhill Mountain Bike A Team, two years." }
+  ],
+  "skills": [
+    { "name": "Web applications", "items": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML & CSS", "PostgreSQL", "Supabase"] },
+    { "name": "Commerce platforms", "items": ["Salesforce Commerce Cloud", "Salesforce Order Management", "Apex", "Java"] },
+    { "name": "AI and workflow automation", "items": ["Claude API", "AI-assisted development with Claude Code"] },
+    { "name": "iOS", "items": ["Swift", "SwiftUI"] },
+    { "name": "Education and curriculum", "items": ["Math and physics instruction", "Curriculum and lab design", "One-on-one coaching"] }
+  ],
+  "pdf": "",
+  "todo": [
+    "Review titles and dates.",
+    "Optional: put a PDF in assets/ and set \"pdf\" to its path. The download button appears on its own."
+  ]
+}

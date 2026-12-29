@@ -1,6 +1,6 @@
-# Checks that the generated writing pages are up to date and have no broken links.
+# Checks that the generated pages are up to date and have no broken links.
 # It doesn't deploy anything: GitHub Pages keeps serving the repository as before.
-name: Writing check
+name: Site check
 on:
   push:
     branches: [main]

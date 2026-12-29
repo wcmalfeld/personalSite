@@ -2,3 +2,5 @@
 node_modules/
 # Private work in progress: shows in the local preview, never committed or published.
 content/drafts/
+# Planning documents: kept local, because this repository is public.
+PRDs/

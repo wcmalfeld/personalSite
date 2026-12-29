@@ -4,7 +4,7 @@ excerpt: Placeholder for a short piece without photographs. Pieces with no cover
 date: 2026-08-22
 category: Mountain Biking & Adventure
 tags: [mountain biking, example]
-status: published
+status: draft
 ---
 
 ::: note Placeholder

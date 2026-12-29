@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.willmalfeld.com/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/mathlete-mtb/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/university-bicycles/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/world-class-academy/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/lesson-differentiation-engine/</loc></url>
+  <url><loc>https://www.willmalfeld.com/work/sar-debrief/</loc></url>
+  <url><loc>https://www.willmalfeld.com/about/</loc></url>
+  <url><loc>https://www.willmalfeld.com/now/</loc></url>
+  <url><loc>https://www.willmalfeld.com/resume/</loc></url>
+  <url><loc>https://www.willmalfeld.com/contact/</loc></url>
   <url><loc>https://www.willmalfeld.com/writing/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://www.willmalfeld.com/writing/coming-soon/</loc><lastmod>2026-10-19</lastmod></url>
-  <url><loc>https://www.willmalfeld.com/writing/teaching-calculus-on-the-road/</loc><lastmod>2026-09-28</lastmod></url>
-  <url><loc>https://www.willmalfeld.com/writing/how-this-notebook-works/</loc><lastmod>2026-09-10</lastmod></url>
-  <url><loc>https://www.willmalfeld.com/writing/untitled-ride-report/</loc><lastmod>2026-08-22</lastmod></url>
 </urlset>
