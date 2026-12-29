@@ -7,7 +7,6 @@ projectType: client
 categories: [Software]
 featured: true
 order: 4
-currentFocus: A current software engagement. Details to come.
 visibility: limited-detail
 # needs-content: listed on the site, but with no detail page of its own.
 # Change to "ready" once the case study below is written.

@@ -1,5 +1,5 @@
 ---
-title: I like figuring out how things work.
+title: About
 intro: I'm a software engineer by training, an educator by experience, and a mountain biker for as long as I can remember. I like projects that bring those interests together and solve problems people actually have.
 ---
 
@@ -20,10 +20,6 @@ It taught me how real products get built, and how much of the job is understandi
 From 2024 to 2026 I taught math and physics at [World Class Academy](../work/world-class-academy/), and coached mountain biking in the afternoons. The classroom moved between countries. The students were athletes first, and many had decided math wasn't for them.
 
 I kept that work up through a stretch of cancer treatment. It taught me a lot about staying calm, solving the problem in front of me, and taking care of the people around me.
-
-::: pullquote
-I care most about making complicated things simple, useful, and human.
-:::
 
 ## Building something of my own
 

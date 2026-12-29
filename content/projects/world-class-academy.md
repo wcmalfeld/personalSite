@@ -13,7 +13,6 @@ startDate: Mar 2024
 endDate: Jun 2026
 featured: true
 order: 3
-currentFocus: My teaching role wrapped up in June 2026. The relationship continues through the Mathlete MTB pilot.
 coverImage: berm-forces.svg
 coverAlt: "Diagram of a wheel leaning into a berm, showing weight, the normal force and the horizontal force that turns the bike, with the formula tan theta equals v squared over r g"
 tone: "#DDE3CF"

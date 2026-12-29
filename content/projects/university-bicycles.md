@@ -11,7 +11,6 @@ categories: [Software, Education]
 technologies: [Next.js, React, TypeScript, Tailwind CSS, Supabase (Postgres), Render]
 featured: true
 order: 2
-currentFocus: Developing an employee-training and product-discovery app that helps sales associates know the range and compare similar bikes.
 coverImage: practice-conversation.webp
 coverAlt: A practice conversation in the training app. Riley, a simulated customer, wants a first gravel bike and shares details as the associate asks
 tone: "#B9CBE0"

@@ -27,7 +27,6 @@ tone: "#CBD3B4"
 visibility: public
 contentStatus: draft
 # page: false                 list it without a page of its own
-# currentFocus: One line for the homepage "working on now" section
 todo:
   - Anything still to confirm. Never shown on the site.
 ---

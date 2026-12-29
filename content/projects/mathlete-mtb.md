@@ -11,7 +11,6 @@ categories: [Education, Software, Action Sports]
 technologies: [JavaScript, HTML & CSS, Supabase (Postgres), Cloudflare]
 featured: true
 order: 1
-currentFocus: Building an interest-driven math and physics platform for student-athletes, including a pilot with World Class Academy.
 coverImage: geometry-course.webp
 coverAlt: The Geometry course page on Mathlete MTB, with 9 units and 43 topics, opening on a unit where students draft a trail bike
 tone: "#CBD3B4"

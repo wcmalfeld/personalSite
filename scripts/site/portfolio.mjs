@@ -79,7 +79,7 @@ export function loadPortfolio({ root, includeDrafts = false }) {
       title: String(d.title), shortDescription: String(d.shortDescription), problem: d.problem || '', solution: d.solution || '',
       role: d.role || '', client: d.clientOrOrganization || '', status: d.status, statusNote: d.statusNote || '', type: d.projectType,
       categories: list(d.categories), technologies: list(d.technologies), startDate: d.startDate || '', endDate: d.endDate || '',
-      featured: d.featured === true, order: Number(d.order) || 99, currentFocus: d.currentFocus || '',
+      featured: d.featured === true, order: Number(d.order) || 99,
       cover: d.coverImage ? image(String(d.coverImage), slug, where) : null, coverAlt: d.coverAlt || '', coverPosition: d.coverPosition || '',
       coverFill: d.coverFit === 'fill', tone: d.tone || '#D9D6CB',
       unpublished: d.contentStatus === 'draft' || (d.contentStatus !== 'ready' && page),

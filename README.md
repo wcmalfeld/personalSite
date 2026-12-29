@@ -30,7 +30,7 @@ index.html, work/, about/, now/, resume/, contact/, writing/, 404.html, sitemap.
 
 ## Update the Now page
 
-Edit `content/pages/now.md`, change `lastUpdated` to today, and run `npm run build`. The date never changes on its own. The homepage's "What I'm working on now" list is separate: it comes from the `currentFocus` line in each project file.
+Edit `content/pages/now.md`, change `lastUpdated` to today, and run `npm run build`. The date never changes on its own.
 
 ## Add a project
 

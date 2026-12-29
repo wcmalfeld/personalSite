@@ -72,7 +72,7 @@ export function layout(site, { root, path, title, ogTitle, description, ogType =
 <meta property="og:image" content="${a(absUrl(site, share))}">
 <meta property="og:image:alt" content="${a(share === image ? imageAlt || '' : site.shareImageAlt || site.author)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#151816">
+<meta name="theme-color" content="#F5F3ED">
 <link rel="icon" href="${root}assets/site/icon.svg" type="image/svg+xml">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="alternate" type="application/rss+xml" title="${a(site.publication.title)} — ${a(site.author)}" href="${root}writing/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

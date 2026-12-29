@@ -18,9 +18,6 @@ const filterKeys = (p) => [...p.categories.map(slugify), ...(p.type === 'experim
 // The trajectory drawn over the hero photo, in the photo's own pixel coordinates.
 const ARC = `<svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M430 1205Q804.5 38 1179 904" pathLength="1"/>
-        <path class="arc-axis" d="M860 535V1000"/>
-        <circle cx="860" cy="535" r="11"/>
-        <text x="850" y="392" text-anchor="middle">y = ax² + bx + c</text>
       </svg>`;
 
 function media(p, root, sizes, eager = false) {
@@ -42,14 +39,11 @@ function projectTile(p, root, { cls = '', sizes = '(max-width: 760px) 100vw, 50v
     </article>`;
 }
 
-const contactBand = (site, home, root) => `<section class="contact-band" aria-labelledby="contact-title">
-  <div class="wrap">
+const contactBand = (site, home) => `<section class="contact-band" aria-labelledby="contact-title">
+  <div class="wrap"><div>
     <h2 id="contact-title">${t(home.contactTitle)}</h2>
-    <div>
-      <p>${t(home.contactText)}</p>
-      <p class="actions"><a class="btn" href="mailto:${a(site.contact.email)}">Email me</a> <a class="link" href="${root}contact/">Other ways to reach me</a></p>
-    </div>
-  </div>
+    <p>${t(home.contactText)} <a class="link" href="mailto:${a(site.contact.email)}">${t(site.contact.email)}</a></p>
+  </div></div>
 </section>`;
 
 const pageHead = (title, intro, extra = '') => `<div class="page-head">
@@ -62,14 +56,12 @@ const pageHead = (title, intro, extra = '') => `<div class="page-head">
 // ---------- home ----------
 export function homePage(site, { projects, home }) {
   const featured = projects.filter((p) => p.featured).slice(0, 6);
-  const focus = projects.filter((p) => p.currentFocus).slice(0, 4);
   const content = `
-<section class="hero">
+<section class="wrap hero">
   <div class="hero-text">
-    <p class="descriptor">${t(home.descriptor)}</p>
     <h1>${t(home.headline)}</h1>
     <p class="lead">${t(home.intro)}</p>
-    <p class="actions"><a class="btn" href="work/">Explore the work</a> <a class="link" href="about/">About me</a></p>
+    <p class="actions"><a class="link" href="work/">Work</a> <a class="link" href="about/">About</a></p>
   </div>
   <div class="hero-photo">
     ${picture(home.hero, '', home.heroAlt, { eager: true, sizes: '(max-width: 860px) 100vw, 46vw' })}
@@ -79,23 +71,10 @@ export function homePage(site, { projects, home }) {
 
 <section class="band" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="band-head"><h2 id="work-title">Selected work</h2><a class="link" href="work/">All projects</a></div>
+    <div class="band-head"><h2 id="work-title">Work</h2><a class="link" href="work/">Everything</a></div>
     <div class="mosaic">
     ${featured.map((p, i) => projectTile(p, '', { sizes: i === 0 ? '(max-width: 760px) 100vw, 66vw' : undefined })).join('\n    ')}
     </div>
-  </div>
-</section>
-
-<section class="band band--dark" aria-labelledby="now-title">
-  <div class="wrap">
-    <div class="band-head"><h2 id="now-title">What I&rsquo;m working on now</h2><a class="link" href="now/">The full now page</a></div>
-    <ul class="focus">
-      ${focus.map((p) => `<li>
-        <h3>${p.page ? `<a href="work/${p.slug}/">${t(p.title)}</a>` : t(p.title)}</h3>
-        <p>${t(p.currentFocus)}</p>
-        <p class="focus-label">${p.status === 'completed' ? 'Continuing through a pilot' : 'In progress'}</p>
-      </li>`).join('\n      ')}
-    </ul>
   </div>
 </section>
 
@@ -108,12 +87,12 @@ export function homePage(site, { projects, home }) {
       <dl class="facts">
         ${home.facts.map((f) => `<div><dt>${t(f.label)}</dt><dd>${t(f.text)}</dd></div>`).join('\n        ')}
       </dl>
-      <p><a class="link" href="about/">The longer story</a></p>
+      <p><a class="link" href="about/">More about me</a></p>
     </div>
   </div>
 </section>
 
-${contactBand(site, home, '')}`;
+${contactBand(site, home)}`;
   const url = `${site.siteUrl}/`;
   return layout(site, {
     root: '', path: '', title: `${site.author} — Software engineer, educator, and builder`,
@@ -133,7 +112,7 @@ export function workPage(site, { projects, home }) {
   const small = projects.filter((p) => !p.featured);
   const labels = ['Software', 'Education', 'AI & Automation', 'Action Sports'].filter((c) => projects.some((p) => p.categories.includes(c)));
   const filters = [['', 'All'], ...labels.map((l) => [slugify(l), l]), ...(projects.some((p) => p.type === 'experiment') ? [['experiments', 'Experiments']] : [])];
-  const content = `${pageHead('Work', 'A collection of products, client projects, educational tools, and experiments. Some are ongoing, some are finished, and some started with a question I wanted to explore.')}
+  const content = `${pageHead('Work', 'Some of this is ongoing, some is finished, and some started as a question.')}
 <div class="band" data-projects>
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter projects" data-filters hidden>
@@ -158,7 +137,7 @@ export function workPage(site, { projects, home }) {
     </section>
   </div>
 </div>
-${contactBand(site, home, root)}`;
+${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'work/', title: `Work — ${site.author}`, active: 'work:page', content, source: 'content/projects/',
     description: 'Products, client projects, educational tools and experiments by Will Malfeld, including Mathlete MTB and a training platform for University Bicycles.',
@@ -181,7 +160,7 @@ export function projectPage(site, p, next) {
     <dl class="case-meta">
       ${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${t(v)}</dd></div>`).join('\n      ')}
     </dl>
-    ${p.links.length ? `<p class="actions">${p.links.map((l) => `<a class="btn" href="${a(l.url)}">${t(l.label)}</a>`).join(' ')}</p>` : ''}
+    ${p.links.length ? `<p class="actions">${p.links.map((l) => `<a class="link" href="${a(l.url)}">${t(l.label)}</a>`).join(' ')}</p>` : ''}
   </div>
 </div>
 ${showCover ? `<div class="case-cover" style="--tone:${a(p.tone)}"><div class="wrap">${picture(p.cover, root, p.coverAlt, { eager: true, sizes: '(max-width: 1240px) 100vw, 1100px' })}</div></div>` : ''}
@@ -213,7 +192,7 @@ ${about.html}
   </div>
 </div>
 <figure class="full-photo">${picture(home.hero, root, home.heroAlt)}</figure>
-${contactBand(site, home, root)}`;
+${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'about/', title: `About — ${site.author}`, active: 'about:page', content, source: 'content/pages/about.md',
     description: 'How Will Malfeld got from BMX to computer science to teaching math and physics to student-athletes, and why he started Mathlete MTB.',
@@ -230,7 +209,7 @@ export function nowPage(site, { now, home }) {
 <div class="band"><div class="wrap">
   ${rows}
 </div></div>
-${contactBand(site, home, root)}`;
+${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'now/', title: `Now — ${site.author}`, active: 'now:page', content, source: 'content/pages/now.md',
     description: 'What Will Malfeld is building, exploring and doing outside right now.',
@@ -247,7 +226,7 @@ export function resumePage(site, { resume, home }) {
         ${items.map(entry).join('\n        ')}
       </ol></section>`;
   const content = `${pageHead('Résumé', resume.summary, `
-    <p class="actions">${resume.pdf ? `<a class="btn" href="${root}${a(resume.pdf)}">Download PDF</a> ` : ''}<a class="link" href="${a(site.contact.linkedin)}">LinkedIn</a>${site.contact.github ? ` <a class="link" href="${a(site.contact.github)}">GitHub</a>` : ''}</p>`)}
+    <p class="actions">${resume.pdf ? `<a class="link" href="${root}${a(resume.pdf)}">Download PDF</a> ` : ''}<a class="link" href="${a(site.contact.linkedin)}">LinkedIn</a>${site.contact.github ? ` <a class="link" href="${a(site.contact.github)}">GitHub</a>` : ''}</p>`)}
 <div class="band"><div class="wrap">
   ${block('res-now', 'Current work', resume.current)}
   ${block('res-exp', 'Experience', resume.experience)}
@@ -256,7 +235,7 @@ export function resumePage(site, { resume, home }) {
     ${resume.skills.map((s) => `<div><dt>${t(s.name)}</dt><dd>${s.items.map(t).join(', ')}</dd></div>`).join('\n    ')}
   </dl></section>
 </div></div>
-${contactBand(site, home, root)}`;
+${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'resume/', title: `Résumé — ${site.author}`, active: 'resume:page', content, source: 'content/pages/resume.json',
     description: 'Experience, education and skills: software engineering, math and physics teaching, and current projects.',
@@ -274,8 +253,8 @@ export function contactPage(site) {
   ].filter(Boolean);
   const content = `<div class="page-head contact-page">
   <div class="wrap">
-    <h1>Have an interesting problem, product, or idea?</h1>
-    <p class="lead">Get in touch. Email is the best way to reach me.</p>
+    <h1>Contact</h1>
+    <p class="lead">Email is best.</p>
     <p><a class="email" href="mailto:${a(c.email)}">${t(c.email)}</a></p>
     <ul class="elsewhere">
       ${rows.map(([label, url, text]) => `<li><a href="${a(url)}">${t(label)}</a><span>${t(text)}</span></li>`).join('\n      ')}
