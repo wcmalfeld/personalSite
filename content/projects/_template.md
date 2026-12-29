@@ -17,8 +17,6 @@ featured: false
 order: 50
 coverImage: cover.jpg
 coverAlt: Describe the picture for someone who can't see it
-tone: "#CBD3B4"
-# coverFit: fill              crop the picture to fill its frame (photos, diagrams)
 # gallery:
 #   - "photo-01.jpg | Alt text | Caption"
 # videoUrl: https://youtu.be/...

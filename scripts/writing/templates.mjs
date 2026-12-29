@@ -11,7 +11,7 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const CONTOURS = `<svg class="contour-field" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-20,60 C 180,20 320,100 500,60 C 680,20 820,90 1120,50" fill="none" stroke="#17191A" stroke-opacity="0.10" stroke-width="1"/>
     <path d="M-20,120 C 200,80 300,160 520,120 C 700,85 860,150 1120,110" fill="none" stroke="#17191A" stroke-opacity="0.08" stroke-width="1"/>
-    <path d="M-20,190 C 220,150 340,220 540,180 C 720,145 880,210 1120,175" fill="none" stroke="#4A6200" stroke-opacity="0.12" stroke-width="1"/>
+    <path d="M-20,190 C 220,150 340,220 540,180 C 720,145 880,210 1120,175" fill="none" stroke="#097D37" stroke-opacity="0.12" stroke-width="1"/>
     <path d="M-20,260 C 240,225 360,290 560,250 C 740,215 900,275 1120,240" fill="none" stroke="#17191A" stroke-opacity="0.08" stroke-width="1"/>
     <path d="M-20,330 C 260,300 380,360 580,325 C 760,295 920,345 1120,310" fill="none" stroke="#17191A" stroke-opacity="0.06" stroke-width="1"/>
   </svg>`;

@@ -44,9 +44,9 @@ Edit `content/pages/now.md`, change `lastUpdated` to today, and run `npm run bui
 | `status` | `active`, `pilot`, `completed`, `experiment` or `archived`. `statusNote` adds a short detail. |
 | `projectType` | `client`, `product`, `education`, `personal` or `experiment` (experiments get their own filter). |
 | `categories` | Any of `Software`, `Education`, `AI & Automation`, `Action Sports`. |
-| `featured`, `order` | Featured projects come first, lowest `order` first. The homepage shows the first six. |
+| `featured`, `order` | Featured projects come first, lowest `order` first. The first two get cards; the rest are rows. |
 | `page: false` | A smaller build: listed on the Work page with its links, but no page of its own. |
-| `coverImage`, `coverAlt` | Screenshots sit on a `tone` background. Use `coverFit: fill` for photos and diagrams. |
+| `coverImage`, `coverAlt` | A real screenshot, about 16:10. Leave both out if there isn't one; the project still looks finished. |
 | `todo` | Things to confirm. Shown by `npm run todo`, never on the site. This repository is public, so keep anything confidential out of it. |
 
 Photo layouts (`::: wide`, `::: pair`, `::: gallery`, `::: pullquote`, `::: video`) work the same as in essays. See [content/writing/README.md](content/writing/README.md).

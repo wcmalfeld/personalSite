@@ -11,10 +11,6 @@ categories: [AI & Automation, Software]
 technologies: [Node.js, Express, SQLite, JavaScript]
 featured: true
 order: 6
-coverImage: accounts-to-debrief.svg
-coverAlt: "Diagram: three volunteers' accounts feed into one debrief, which marks where the accounts differ for a mission lead to review"
-tone: "#E8DCC6"
-coverFit: fill
 externalLinks:
   - "Source on GitHub | https://github.com/wcmalfeld/SAR"
 visibility: public
@@ -37,9 +33,5 @@ A mission lead creates a mission and shares a link. Each volunteer fills in the 
 ## What comes next
 
 The consensus step isn't built yet. The plan is to compare answers question by question and draft one debrief that **flags discrepancies instead of quietly dropping them**. A mission lead would review, edit and approve it.
-
-::: wide
-![Diagram: three volunteers' accounts feed into one debrief, which marks where the accounts differ](accounts-to-debrief.svg "The intended flow. A person always has the last word.")
-:::
 
 This is an independent project, and no rescue organization is using it.

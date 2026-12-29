@@ -13,7 +13,6 @@ featured: true
 order: 5
 coverImage: prototype.webp
 coverAlt: The Lesson Differentiation Engine, with a subject, learning objective and student profile on the left and space for three generated lessons on the right
-tone: "#E9B65C"
 externalLinks:
   - "Source and write-up on GitHub | https://github.com/wcmalfeld/Lesson-Differentiation"
 visibility: public

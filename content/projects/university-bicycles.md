@@ -13,7 +13,6 @@ featured: true
 order: 2
 coverImage: practice-conversation.webp
 coverAlt: A practice conversation in the training app. Riley, a simulated customer, wants a first gravel bike and shares details as the associate asks
-tone: "#B9CBE0"
 visibility: limited-detail
 contentStatus: ready
 todo:

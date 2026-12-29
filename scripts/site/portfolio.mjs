@@ -57,7 +57,6 @@ export function loadPortfolio({ root, includeDrafts = false }) {
     if (!oneOf(d.contentStatus, CONTENT)) bad(`contentStatus "${d.contentStatus || ''}" should be one of: ${CONTENT.join(', ')}`);
     for (const c of list(d.categories)) if (!oneOf(c, CATEGORIES)) bad(`category "${c}" should be one of: ${CATEGORIES.join(', ')}`);
     if (d.coverImage && !d.coverAlt) bad('coverImage needs a coverAlt describing the picture');
-    if (d.tone && !/^#[0-9a-f]{6}$/i.test(d.tone)) bad(`tone "${d.tone}" should be a color like "#CBD3B4"`);
     const links = list(d.externalLinks).map((l) => {
       const [label, url] = l.split(/\s+\|\s+/);
       if (!/^https:\/\//.test(url || '')) bad(`externalLinks entry "${l}" should look like "Label | https://..."`);
@@ -81,7 +80,6 @@ export function loadPortfolio({ root, includeDrafts = false }) {
       categories: list(d.categories), technologies: list(d.technologies), startDate: d.startDate || '', endDate: d.endDate || '',
       featured: d.featured === true, order: Number(d.order) || 99,
       cover: d.coverImage ? image(String(d.coverImage), slug, where) : null, coverAlt: d.coverAlt || '', coverPosition: d.coverPosition || '',
-      coverFill: d.coverFit === 'fill', tone: d.tone || '#D9D6CB',
       unpublished: d.contentStatus === 'draft' || (d.contentStatus !== 'ready' && page),
       html: rendered.html, headings: rendered.headings,
     });

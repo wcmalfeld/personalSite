@@ -13,7 +13,6 @@ featured: true
 order: 1
 coverImage: geometry-course.webp
 coverAlt: The Geometry course page on Mathlete MTB, with 9 units and 43 topics, opening on a unit where students draft a trail bike
-tone: "#CBD3B4"
 externalLinks:
   - "Visit mathletemtb.com | https://www.mathletemtb.com/"
 visibility: public

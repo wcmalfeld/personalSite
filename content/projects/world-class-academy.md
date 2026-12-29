@@ -13,10 +13,6 @@ startDate: Mar 2024
 endDate: Jun 2026
 featured: true
 order: 3
-coverImage: berm-forces.svg
-coverAlt: "Diagram of a wheel leaning into a berm, showing weight, the normal force and the horizontal force that turns the bike, with the formula tan theta equals v squared over r g"
-tone: "#DDE3CF"
-coverFit: fill
 visibility: public
 contentStatus: ready
 todo:

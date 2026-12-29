@@ -1,7 +1,7 @@
 // The page shell shared by every page on the site: head, header, footer, images.
 import { escAttr as a, escText as t, missingImage } from '../writing/markdown.mjs';
 
-const FONT_BASE = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500';
+const FONT_BASE = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600';
 const FONT_SERIF = '&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400';
 
 const NAV = [['work', 'Work'], ['about', 'About'], ['now', 'Now'], ['resume', 'Résumé'], ['contact', 'Contact']];

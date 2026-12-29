@@ -6,12 +6,9 @@ export { imgUrl };
 // Escape, and turn straight quotes and apostrophes into typographic ones.
 const t = (s) => escText(plainText(String(s)));
 
-const STATUS_LABEL = { active: 'Active', pilot: 'Pilot', completed: 'Completed', experiment: 'Experiment', archived: 'Archived' };
-const arrow = '<span class="arrow" aria-hidden="true">&rarr;</span>';
-
-// Status is always written out; the marker's shape is a second cue, not the only one.
-const status = (p) => `<p class="status status--${p.status}">${STATUS_LABEL[p.status]}${p.statusNote ? `<span class="status-note">${t(p.statusNote)}</span>` : ''}</p>`;
-const tags = (p) => (p.categories.length ? `<ul class="tags" aria-label="Categories">${p.categories.map((c) => `<li>${t(c)}</li>`).join('')}</ul>` : '');
+// Project cards, rows and case-study headers follow the look of willbuilds.ai.
+const arrow = '<span aria-hidden="true">&rarr;</span>';
+const status = (p, label = '') => `<span class="status status--${p.status}">${label}${p.status}${p.statusNote ? `, ${t(p.statusNote.charAt(0).toLowerCase() + p.statusNote.slice(1))}` : ''}</span>`;
 const flag = (p) => (p.unpublished ? '<p class="draft-flag">Preview only</p>' : '');
 const filterKeys = (p) => [...p.categories.map(slugify), ...(p.type === 'experiment' ? ['experiments'] : [])].join(' ');
 
@@ -20,24 +17,41 @@ const ARC = `<svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidY
         <path d="M430 1205Q804.5 38 1179 904" pathLength="1"/>
       </svg>`;
 
-function media(p, root, sizes, eager = false) {
-  if (!p.cover) return '';
-  return `<div class="shot${p.coverFill ? ' shot--fill' : ''}" style="--tone:${a(p.tone)}">${picture(p.cover, root, p.coverAlt, { sizes, eager, position: p.coverPosition })}</div>`;
+const projectHref = (p, root) => (p.page ? `${root}work/${p.slug}/` : p.links[0]?.url);
+
+function projectCard(p, root) {
+  return `<li class="card" data-cats="${a(filterKeys(p))}">
+        ${p.cover ? `<div class="card-thumb">${picture(p.cover, root, '', { sizes: '(max-width: 760px) 100vw, 600px', position: p.coverPosition })}</div>` : ''}
+        <div class="card-body">
+          ${flag(p)}${p.type === 'client' ? `<p class="card-path">built for ${t(p.client)}</p>` : `<p class="card-path">${t(p.type)}</p>`}
+          <h3><a class="proj-title" href="${a(projectHref(p, root))}">${t(p.title)}</a></h3>
+          <p>${t(p.shortDescription)}</p>
+          <p class="card-meta">${status(p, 'status: ')}<span class="more" aria-hidden="true">${p.page ? 'read the case study' : 'open'} &rarr;</span></p>
+        </div>
+      </li>`;
 }
 
-function projectTile(p, root, { cls = '', sizes = '(max-width: 760px) 100vw, 50vw', level = 3 } = {}) {
-  const href = p.page ? `${root}work/${p.slug}/` : p.links[0]?.url;
-  const title = href ? `<a href="${a(href)}">${t(p.title)}</a>` : t(p.title);
-  return `<article class="tile${p.cover ? '' : ' tile--text'}${cls ? ` ${cls}` : ''}" data-cats="${a(filterKeys(p))}">
-      ${media(p, root, sizes)}
-      <div class="tile-body">
-        ${flag(p)}${status(p)}
-        <h${level} class="tile-title">${title}</h${level}>
-        <p class="tile-desc">${t(p.shortDescription)}</p>
-        ${tags(p)}
-      </div>
-    </article>`;
+function projectRow(p, root, { thumb = false } = {}) {
+  const href = projectHref(p, root);
+  const name = `<span class="glyph" aria-hidden="true">&gt;</span>${t(p.title)}`;
+  const showThumb = thumb && p.cover;
+  return `<li class="proj${showThumb ? ' proj--thumb' : ''}${href ? ' proj--link' : ''}" data-cats="${a(filterKeys(p))}">
+        <div>
+          ${flag(p)}<div class="proj-line"><h3>${href ? `<a class="proj-title" href="${a(href)}">${name}</a>` : name}</h3>${status(p)}</div>
+          <p class="proj-summary">${t(p.shortDescription)}${!p.page && href ? ` <span class="more">on ${new URL(href).hostname} &#8599;</span>` : ''}</p>
+        </div>
+        ${showThumb ? `<div class="proj-thumb">${picture(p.cover, root, '', { sizes: '200px' })}</div>` : ''}
+      </li>`;
 }
+
+// The first two featured projects get cards; everything after them is a row.
+const FLAGSHIPS = 2;
+const projectGroup = (featured, root, options) => `<ul class="card-grid" data-group>
+      ${featured.slice(0, FLAGSHIPS).map((p) => projectCard(p, root)).join('\n      ')}
+    </ul>
+    ${featured.length > FLAGSHIPS ? `<ul class="proj-list" data-group>
+      ${featured.slice(FLAGSHIPS).map((p) => projectRow(p, root, options)).join('\n      ')}
+    </ul>` : ''}`;
 
 const contactBand = (site, home) => `<section class="contact-band" aria-labelledby="contact-title">
   <div class="wrap"><div>
@@ -71,10 +85,10 @@ export function homePage(site, { projects, home }) {
 
 <section class="band" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="band-head"><h2 id="work-title">Work</h2><a class="link" href="work/">Everything</a></div>
-    <div class="mosaic">
-    ${featured.map((p, i) => projectTile(p, '', { sizes: i === 0 ? '(max-width: 760px) 100vw, 66vw' : undefined })).join('\n    ')}
-    </div>
+    <p class="sect-cmd" aria-hidden="true">$ ls ./work</p>
+    <h2 class="group-title" id="work-title">Work</h2>
+    ${projectGroup(featured, '')}
+    <p class="all-projects"><a class="green-link" href="work/">all projects (${projects.length}) ${arrow}</a></p>
   </div>
 </section>
 
@@ -113,28 +127,22 @@ export function workPage(site, { projects, home }) {
   const labels = ['Software', 'Education', 'AI & Automation', 'Action Sports'].filter((c) => projects.some((p) => p.categories.includes(c)));
   const filters = [['', 'All'], ...labels.map((l) => [slugify(l), l]), ...(projects.some((p) => p.type === 'experiment') ? [['experiments', 'Experiments']] : [])];
   const content = `${pageHead('Work', 'Some of this is ongoing, some is finished, and some started as a question.')}
-<div class="band" data-projects>
+<div class="band work-index" data-projects>
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter projects" data-filters hidden>
       ${filters.map(([k, l]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${!k}">${t(l)}</button>`).join('\n      ')}
     </div>
     <p class="visually-hidden" role="status" data-filter-status></p>
     <section aria-labelledby="main-title">
-      <h2 class="visually-hidden" id="main-title">Main projects</h2>
-      <div class="grid-2">
-    ${main.map((p) => projectTile(p, root)).join('\n    ')}
-      </div>
+      <h2 class="group-title" id="main-title"><span class="hash" aria-hidden="true"># </span>Case studies</h2>
+      ${projectGroup(main, root, { thumb: true })}
     </section>
-    <section class="small-builds" aria-labelledby="small-title">
-      <div class="band-head"><h2 id="small-title">Smaller builds</h2></div>
-      <ul>
-        ${small.map((p) => `<li data-cats="${a(filterKeys(p))}">
-          <div class="small-thumb" style="--tone:${a(p.tone)}">${p.cover ? picture(p.cover, root, '', { sizes: '180px' }) : ''}</div>
-          <div><h3>${t(p.title)}</h3><p>${t(p.shortDescription)}</p>${p.links.map((l) => `<p><a class="link" href="${a(l.url)}">${t(l.label)}</a></p>`).join('')}</div>
-          <div>${flag(p)}${status(p)}</div>
-        </li>`).join('\n        ')}
+    ${small.length ? `<section aria-labelledby="small-title">
+      <h2 class="group-title" id="small-title"><span class="hash" aria-hidden="true"># </span>Smaller builds</h2>
+      <ul class="proj-list">
+        ${small.map((p) => projectRow(p, root, { thumb: true })).join('\n        ')}
       </ul>
-    </section>
+    </section>` : ''}
   </div>
 </div>
 ${contactBand(site, home)}`;
@@ -147,23 +155,22 @@ ${contactBand(site, home)}`;
 export function projectPage(site, p, next) {
   const root = '../../';
   const dates = [p.startDate, p.endDate].filter(Boolean).join(' – ');
-  const rows = [['Role', p.role], ['Organization', p.client], ['Dates', dates], ['Built with', p.technologies.join(', ')]].filter(([, v]) => v);
+  const rows = [['Status', status(p)], ['Role', t(p.role)], ['Built for', p.client && p.client !== p.title ? t(p.client) : ''], ['Dates', t(dates)], ['Built with', t(p.technologies.join(', '))]].filter(([, v]) => v);
   const showCover = p.cover && !p.html.includes(imgUrl(p.cover, root));
   const long = p.headings.length >= 4;
-  const content = `<article>
+  const content = `<article class="project">
 <div class="page-head case-head">
   <div class="wrap">
-    <p class="crumb"><a href="../">Work</a></p>
+    <p class="crumb"><a href="../">work</a> / ${p.slug}</p>
     ${flag(p)}<h1>${t(p.title)}</h1>
     <p class="lead">${t(p.shortDescription)}</p>
-    ${status(p)}
     <dl class="case-meta">
-      ${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${t(v)}</dd></div>`).join('\n      ')}
+      ${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n      ')}
     </dl>
-    ${p.links.length ? `<p class="actions">${p.links.map((l) => `<a class="link" href="${a(l.url)}">${t(l.label)}</a>`).join(' ')}</p>` : ''}
+    ${p.links.length ? `<p class="actions">${p.links.map((l) => `<a class="box-link" href="${a(l.url)}">${t(l.label)} ${arrow}</a>`).join(' ')}</p>` : ''}
   </div>
 </div>
-${showCover ? `<div class="case-cover" style="--tone:${a(p.tone)}"><div class="wrap">${picture(p.cover, root, p.coverAlt, { eager: true, sizes: '(max-width: 1240px) 100vw, 1100px' })}</div></div>` : ''}
+${showCover ? `<div class="wrap case-cover">${picture(p.cover, root, p.coverAlt, { eager: true, sizes: '(max-width: 1240px) 100vw, 1240px' })}</div>` : ''}
 <div class="wrap case${long ? ' case--long' : ''}">
   ${long ? `<nav class="toc" aria-label="On this page"><ul>${p.headings.map((h) => `<li><a href="#${h.id}">${t(h.text)}</a></li>`).join('')}</ul></nav>` : ''}
   <div class="copy" data-gallery>
@@ -191,7 +198,6 @@ export function aboutPage(site, { about, home }) {
 ${about.html}
   </div>
 </div>
-<figure class="full-photo">${picture(home.hero, root, home.heroAlt)}</figure>
 ${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'about/', title: `About — ${site.author}`, active: 'about:page', content, source: 'content/pages/about.md',

@@ -47,7 +47,7 @@
   if (projects) {
     var filterBtns = Array.prototype.slice.call(projects.querySelectorAll('[data-filter]'));
     var items = Array.prototype.slice.call(projects.querySelectorAll('[data-cats]'));
-    var sections = Array.prototype.slice.call(projects.querySelectorAll('section'));
+    var sections = Array.prototype.slice.call(projects.querySelectorAll('section, [data-group]'));
     var filterStatus = projects.querySelector('[data-filter-status]');
     var applyFilter = function (key) {
       var shown = 0;
