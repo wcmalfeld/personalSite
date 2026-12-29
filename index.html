@@ -52,9 +52,30 @@
   <div class="hero-photo">
     <img src="assets/site/ride-jump.webp" srcset="assets/site/ride-jump-800.webp 800w, assets/site/ride-jump.webp 1179w" sizes="(max-width: 860px) 100vw, 46vw" alt="A mountain biker laid out sideways in mid-air above a dirt jump, with a dark pine forest behind" width="1179" height="1474" fetchpriority="high" decoding="async">
     <svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M430 1205Q804.5 38 1179 904" pathLength="1"/>
-      </svg>
+      <path class="arc-zone" d="M430 1205L203.3 1338.3"/>
+      <path class="arc-path" d="M1110 805Q743.3 150.4 376.5 1236.5" pathLength="1"/>
+      <circle class="arc-dot" r="13"/>
+    </svg>
   </div>
+  <div class="jump" data-jump="{&quot;measured&quot;:false,&quot;mph&quot;:22,&quot;gap&quot;:30,&quot;lip&quot;:45,&quot;zone&quot;:10,&quot;photo&quot;:{&quot;takeoff&quot;:[1110,805],&quot;landing&quot;:[430,1205],&quot;rider&quot;:[815,560]}}" hidden>
+      <div class="jump-row">
+        <label for="jump-speed">Would you clear it?</label>
+        <input id="jump-speed" type="range" min="14" max="28" step="1" value="22">
+        <span class="jump-mph" data-mph>22 mph</span>
+      </div>
+      <p class="jump-result"><strong data-verdict>Clean.</strong> <span data-stats>1.4 s in the air, 8 ft up.</span></p>
+      <details>
+        <summary>show the math</summary>
+        <dl>
+          <div><dt>Speed</dt><dd data-work="speed">v = 22 mph = 32.3 ft/s</dd></div>
+          <div><dt>Distance</dt><dd data-work="distance">v² × sin(2 × 45°) ÷ g = 32.4 ft</dd></div>
+          <div><dt>Air time</dt><dd data-work="airtime">2 × v × sin(45°) ÷ g = 1.42 s</dd></div>
+          <div><dt>Height</dt><dd data-work="height">(v × sin(45°))² ÷ 2g = 8.1 ft</dd></div>
+        </dl>
+        <p>A 30-foot gap and a 45&deg; lip, with 10 feet of good landing. It ignores air drag and treats takeoff and landing as level. The camera is looking along the jump, so the curve looks steeper than it is.</p>
+      </details>
+      <p class="jump-note">Example numbers. The real jump hasn&rsquo;t been measured yet.</p>
+    </div>
 </section>
 
 <section class="band" aria-labelledby="work-title">
@@ -145,5 +166,6 @@
   </div>
 </footer>
 <script src="js/site.js" defer></script>
+<script type="module" src="js/jump.js"></script>
 </body>
 </html>

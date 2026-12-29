@@ -52,7 +52,7 @@ function footer(site, root) {
 </footer>`;
 }
 
-export function layout(site, { root, path, title, ogTitle, description, ogType = 'website', image, imageAlt, jsonLd, extraHead = '', bodyClass = '', active = '', content, writing = false, noindex = false, source }) {
+export function layout(site, { root, path, title, ogTitle, description, ogType = 'website', image, imageAlt, jsonLd, extraHead = '', bodyClass = '', active = '', content, writing = false, noindex = false, scripts = [], source }) {
   const canonical = `${site.siteUrl}/${path.replace(/index\.html$/, '')}`;
   const share = image && !image.missing && /\.(jpe?g|png|webp|gif)$/i.test(image.external || image.path) ? image : site.shareImage;
   return `<!DOCTYPE html>
@@ -88,7 +88,7 @@ ${content}
 </main>
 ${footer(site, root)}
 <script src="${root}js/site.js" defer></script>
-</body>
+${scripts.map((src) => `<script type="module" src="${root}${src}"></script>\n`).join('')}</body>
 </html>
 `;
 }

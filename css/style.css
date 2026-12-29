@@ -75,17 +75,40 @@ h2 { font-size: 21px; }
 .hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; padding-top: 16px; }
 .hero-text > * + * { margin-top: 16px; }
 .hero .actions { margin-top: 28px; }
-.hero-photo { position: relative; overflow: hidden; border-radius: 4px; height: clamp(420px, 74svh, 720px); }
-.hero-photo img, .arc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-photo { position: relative; overflow: hidden; border-radius: 4px; height: min(clamp(420px, 74svh, 720px), 50vw); }
+/* The photo and the curve share one box, a little taller than the frame, so the landing stays in view. */
+.hero-photo img, .arc { position: absolute; top: -16%; left: 0; width: 100%; height: 116%; }
 .hero-photo img { object-fit: cover; }
-.arc { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-photo img { object-fit: cover; }
-.arc { fill: none; stroke: var(--lime); }
-.arc path { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; animation: draw 1.5s .25s cubic-bezier(.45, 0, .3, 1) backwards; }
+.arc { fill: none; stroke: var(--lime); stroke-linecap: round; }
+.arc-path { stroke-width: 2.5; stroke-dasharray: 1; animation: draw 1.5s .25s cubic-bezier(.45, 0, .3, 1) backwards; }
+.arc-zone { stroke: #fff; stroke-width: 4; opacity: 0; transition: opacity .2s; }
+.arc-dot { fill: var(--lime); stroke: none; opacity: 0; }
+.arc-dot[data-on] { opacity: 1; }
+.arc:not([data-outcome='clean'])[data-outcome] .arc-path { stroke: #FFB454; }
+.arc:not([data-outcome='clean'])[data-outcome] .arc-dot { fill: #FFB454; }
+.arc:not([data-outcome='clean'])[data-outcome] .arc-zone { opacity: .9; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
+.jump { grid-column: 2; margin-top: -16px; font: 15px/1.6 var(--f-mono); }
+.jump[hidden] { display: none; }
+.jump p { margin: 0; }
+.jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.jump-row label { font-weight: 600; }
+.jump-row input { flex: 1 1 160px; min-width: 0; height: 44px; margin: 0; accent-color: var(--moss); cursor: pointer; }
+.jump-mph { min-width: 6ch; text-align: right; }
+.jump-result span, .jump-note, .jump dt, .jump details p { color: var(--mute); }
+.jump summary { width: max-content; padding: 6px 0; color: var(--moss); cursor: pointer; }
+.jump dl { margin: 6px 0 14px; padding: 10px 0; border: solid var(--line); border-width: 1px 0; }
+.jump dl div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 2px 0; }
+.jump dd { margin: 0; }
+.jump details p { max-width: 66ch; }
+.jump-note { font-size: 14px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .hero-photo { height: auto; aspect-ratio: 1; }
+  .jump { grid-column: 1; }
+  .jump-row { justify-content: space-between; }
+  .jump-row input { order: 1; flex-basis: 100%; }
+  .jump dl div { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
 }
 
 /* ---------- bands ---------- */

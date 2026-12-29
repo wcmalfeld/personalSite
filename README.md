@@ -56,3 +56,11 @@ Photo layouts (`::: wide`, `::: pair`, `::: gallery`, `::: pullquote`, `::: vide
 JPG, PNG, WebP and SVG all work. Export photos at about 1600px wide. To serve phones a smaller file, save an 800px version beside it with `-800` in the name (`cover.jpg` and `cover-800.jpg`); it's picked up automatically.
 
 The lime curve on the homepage hero is drawn to fit that exact photo. If you replace `assets/site/ride-jump.webp`, adjust or remove `ARC` in `scripts/site/templates.mjs`. `assets/site/share.jpg` is the 1200×630 link-preview image.
+
+## The jump on the homepage
+
+The slider under the hero photo is `js/jump.js`; its numbers are `jump` in `content/pages/home.json`.
+
+- `gap` and `zone` are in feet, `lip` in degrees, `mph` is the starting speed. The starting speed has to land clean.
+- `photo` marks the takeoff, the landing and the rider, in pixels of the 1179 x 1474 hero photo.
+- Set `measured` to `true` once the numbers are real. That removes the "Example numbers" line.

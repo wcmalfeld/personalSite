@@ -1,4 +1,5 @@
 // HTML for the portfolio pages. Styles are in css/style.css.
+import { curve, flight, landingZone, stats, verdict, working } from '../../js/jump.js';
 import { escAttr as a, escText, slugify, plainText } from '../writing/markdown.mjs';
 import { layout, picture, imgUrl } from './layout.mjs';
 
@@ -12,10 +13,37 @@ const status = (p, label = '') => `<span class="status status--${p.status}">${la
 const flag = (p) => (p.unpublished ? '<p class="draft-flag">Preview only</p>' : '');
 const filterKeys = (p) => [...p.categories.map(slugify), ...(p.type === 'experiment' ? ['experiments'] : [])].join(' ');
 
-// The trajectory drawn over the hero photo, in the photo's own pixel coordinates.
-const ARC = `<svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M430 1205Q804.5 38 1179 904" pathLength="1"/>
-      </svg>`;
+// The playable jump: a curve over the hero photo, in the photo's own pixels, and its controls.
+const jumpArc = (jump) => `<svg class="arc" viewBox="0 0 1179 1474" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc-zone" d="${landingZone(jump)}"/>
+      <path class="arc-path" d="${curve(jump, flight(jump, jump.mph))}" pathLength="1"/>
+      <circle class="arc-dot" r="13"/>
+    </svg>`;
+
+function jumpControls(jump) {
+  const f = flight(jump, jump.mph);
+  const w = working(jump, f);
+  const row = (label, key) => `<div><dt>${label}</dt><dd data-work="${key}">${t(w[key])}</dd></div>`;
+  return `<div class="jump" data-jump="${a(JSON.stringify(jump))}" hidden>
+      <div class="jump-row">
+        <label for="jump-speed">Would you clear it?</label>
+        <input id="jump-speed" type="range" min="14" max="28" step="1" value="${jump.mph}">
+        <span class="jump-mph" data-mph>${jump.mph} mph</span>
+      </div>
+      <p class="jump-result"><strong data-verdict>${verdict(jump, f)}</strong> <span data-stats>${stats(f)}</span></p>
+      <details>
+        <summary>show the math</summary>
+        <dl>
+          ${row('Speed', 'speed')}
+          ${row('Distance', 'distance')}
+          ${row('Air time', 'airtime')}
+          ${row('Height', 'height')}
+        </dl>
+        <p>A ${jump.gap}-foot gap and a ${jump.lip}&deg; lip, with ${jump.zone} feet of good landing. It ignores air drag and treats takeoff and landing as level. The camera is looking along the jump, so the curve looks steeper than it is.</p>
+      </details>
+      ${jump.measured ? '' : '<p class="jump-note">Example numbers. The real jump hasn&rsquo;t been measured yet.</p>'}
+    </div>`;
+}
 
 const projectHref = (p, root) => (p.page ? `${root}work/${p.slug}/` : p.links[0]?.url);
 
@@ -78,8 +106,9 @@ export function homePage(site, { projects, home }) {
   </div>
   <div class="hero-photo">
     ${picture(home.hero, '', home.heroAlt, { eager: true, sizes: '(max-width: 860px) 100vw, 46vw' })}
-    ${ARC}
+    ${home.jump ? jumpArc(home.jump) : ''}
   </div>
+  ${home.jump ? jumpControls(home.jump) : ''}
 </section>
 
 <section class="band" aria-labelledby="work-title">
@@ -110,7 +139,7 @@ ${contactBand(site, home)}`;
   return layout(site, {
     root: '', path: '', title: `${site.author} — Software engineer, educator, and builder`,
     description: 'Will Malfeld builds software and learning experiences where technology, education and action sports meet. See projects, case studies and background.',
-    active: 'home:page', content, source: 'content/projects/ and content/pages/home.json',
+    active: 'home:page', content, scripts: home.jump ? ['js/jump.js'] : [], source: 'content/projects/ and content/pages/home.json',
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: site.author, url },
       { '@context': 'https://schema.org', '@type': 'Person', name: site.author, url, jobTitle: 'Software engineer and educator', sameAs: [site.contact.linkedin, site.contact.github].filter(Boolean) },
