@@ -2,7 +2,8 @@
   "summary": "Software engineer and educator. I build web applications and learning tools, and I'm comfortable taking a project from a loosely defined problem to something people use.",
   "current": [
     { "role": "Software developer, client project", "org": "World Class Academy Math Program", "note": "Math and physics learning platform and coaching built around mountain biking, in use at World Class Academy. Founded as Mathlete MTB.", "link": "work/mathlete-mtb/" },
-    { "role": "Software developer, client project", "org": "University Bicycles", "note": "Employee-training and product-discovery web app.", "link": "work/university-bicycles/" }
+    { "role": "Software developer, client project", "org": "University Bicycles", "note": "Employee-training and product-discovery web app.", "link": "work/university-bicycles/" },
+    { "role": "Software developer, client project", "org": "Energy Innovations", "note": "Home energy and HVAC design workspace, from the architect's plans to the client's finished package.", "link": "work/energy-innovations/" }
   ],
   "experience": [
     { "dates": "Mar 2024 – Jun 2026", "role": "Physics & Mathematics Instructor", "org": "World Class Academy", "note": "Also mountain bike coach and mentor. Taught math and physics to student-athletes at a traveling academy.", "link": "work/world-class-academy/" },
