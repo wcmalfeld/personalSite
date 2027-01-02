@@ -14,7 +14,7 @@
     { "dates": "May 2023", "role": "B.A. Computer Science", "org": "University of Colorado Boulder", "note": "CU Boulder Downhill Mountain Bike Team, two years." }
   ],
   "skills": [
-    { "name": "Web applications", "items": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML & CSS", "PostgreSQL", "Supabase"] },
+    { "name": "Web applications", "items": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "HTML & CSS", "PostgreSQL", "Supabase"] },
     { "name": "Commerce platforms", "items": ["Salesforce Commerce Cloud", "Salesforce Order Management", "Apex", "Java"] },
     { "name": "AI and workflow automation", "items": ["Claude API", "AI-assisted development with Claude Code"] },
     { "name": "iOS", "items": ["Swift", "SwiftUI"] },
