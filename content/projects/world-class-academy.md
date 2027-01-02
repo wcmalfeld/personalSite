@@ -48,6 +48,6 @@ The rigor doesn't change. The reason to care does.
 
 ## What it became
 
-I met a lot of talented kids who were convinced they were bad at math. Watching some of them change their minds is why I started [Mathlete MTB](../mathlete-mtb/).
+I met a lot of talented kids who were convinced they were bad at math. Watching some of them change their minds is why I built the [World Class Academy Math Program](../mathlete-mtb/), a platform that teaches math and physics through the sport students already love.
 
-My teaching role ended in June 2026. The connection continues through the Mathlete MTB pilot, which is a separate project from the teaching job described here.
+My teaching role ended in June 2026, but the connection continues: the academy's students and teachers use the platform now.

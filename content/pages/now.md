@@ -1,12 +1,12 @@
 ---
 # Change this only when you've actually reviewed the page.
-lastUpdated: 2026-12-28
+lastUpdated: 2027-01-01
 intro: What I'm working on, thinking about, and doing outside at the moment.
 ---
 
 ## Building
 
-- **[Mathlete MTB](../work/mathlete-mtb/):** product development, and pilot work with World Class Academy.
+- **[World Class Academy Math Program](../work/mathlete-mtb/):** product development on the math and physics platform the academy's students and teachers use now.
 - **[University Bicycles](../work/university-bicycles/):** employee training and bike comparison tools.
 
 ## Exploring
