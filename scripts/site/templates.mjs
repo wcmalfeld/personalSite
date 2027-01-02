@@ -380,7 +380,7 @@ export function contactPage(site) {
     ['LinkedIn', c.linkedin, 'Work history and messages'],
     c.github && ['GitHub', c.github, 'Code and side projects'],
     ['willbuilds.ai', 'https://willbuilds.ai/', 'My software work for businesses'],
-    ['Mathlete MTB', 'https://www.mathletemtb.com/', 'Math and physics coaching'],
+    ['World Class Academy Math Program', 'https://www.mathletemtb.com/', 'Math and physics courses and coaching'],
   ].filter(Boolean);
   const content = `<div class="page-head contact-page">
   <div class="wrap">

@@ -1,6 +1,6 @@
 {
   "headline": "I'm Will. I write software, teach math and physics, and ride bikes.",
-  "intro": "Usually some mix of the three. Right now that's a math platform built around mountain biking, and a training app for a bike shop in Boulder.",
+  "intro": "Usually some mix of the three. Right now that's a math platform built around mountain biking, plus a training app for a bike shop and an HVAC design workspace for a home energy company, both in Boulder.",
   "heroImage": "assets/site/ride-jump.webp",
   "heroAlt": "A mountain biker laid out sideways in mid-air above a dirt jump, with a dark pine forest behind",
   "jump": {
@@ -30,8 +30,8 @@
       "text": "Two years on CU Boulder's downhill team"
     },
     {
-      "label": "Founded",
-      "text": "Mathlete MTB"
+      "label": "Built",
+      "text": "The World Class Academy Math Program, founded as Mathlete MTB"
     }
   ],
   "outside": {
