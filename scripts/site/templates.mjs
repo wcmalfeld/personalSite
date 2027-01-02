@@ -53,7 +53,7 @@ function projectCard(p, root) {
         <div class="card-body">
           ${flag(p)}${p.type === 'client' ? `<p class="card-path">built for ${t(p.client)}</p>` : `<p class="card-path">${t(p.type)}</p>`}
           <h3><a class="proj-title" href="${a(projectHref(p, root))}">${t(p.title)}</a></h3>
-          <p>${t(p.shortDescription)}</p>
+          <p>${t(p.summary || p.shortDescription)}</p>
           <p class="card-meta">${status(p, 'status: ')}<span class="more" aria-hidden="true">${p.page ? 'read the case study' : 'open'} &rarr;</span></p>
         </div>
       </li>`;
@@ -65,7 +65,7 @@ function projectRow(p, root) {
   return `<li class="proj${p.cover ? ' proj--thumb' : ''}${href ? ' proj--link' : ''}" data-cats="${a(filterKeys(p))}">
         <div>
           ${flag(p)}<div class="proj-line"><h3>${href ? `<a class="proj-title" href="${a(href)}">${name}</a>` : name}</h3>${status(p)}</div>
-          <p class="proj-summary">${t(p.shortDescription)}${!p.page && href ? ` <span class="more">on ${new URL(href).hostname} &#8599;</span>` : ''}</p>
+          <p class="proj-summary">${t(p.summary || p.shortDescription)}${!p.page && href ? ` <span class="more">on ${new URL(href).hostname} &#8599;</span>` : ''}</p>
         </div>
         ${p.cover ? `<div class="proj-thumb">${picture(p.cover, root, '', { sizes: '(max-width: 600px) 100vw, 200px' })}</div>` : ''}
       </li>`;
@@ -105,6 +105,81 @@ const outsideBand = ({ title, video, photos }) => `<section class="band" aria-la
   </div>
 </section>`;
 
+// Pieces shared by the homepage client boxes and the client case studies.
+const statsHtml = (stats) => (stats?.length ? `<dl class="stats">
+            ${stats.map((s) => `<div><dt>${t(s.label)}</dt><dd>${escText(s.value)}</dd></div>`).join('\n            ')}
+          </dl>` : '');
+const logoHtml = (c, root) => (c.logoImg ? `<img class="biz-logo" src="${a(imgUrl(c.logoImg, root))}" alt="${a(c.name)}" width="${c.logoImg.width}" height="${c.logoImg.height}"${c.logoHeight ? ` style="max-height:${Number(c.logoHeight)}px"` : ''}>` : t(c.name));
+const businessHtml = (c, root, top) => `<div class="${c.siteImg ? 'split' : 'split split--text'}">
+            <div class="split-text">
+              ${top}
+              <p class="panel-desc">${t(c.business.about)}</p>
+              ${c.business.website ? `<p class="biz-link"><a href="${a(c.business.website)}">visit ${t(new URL(c.business.website).hostname.replace(/^www\./, ''))} ${arrow}</a></p>` : ''}
+            </div>
+            ${c.siteImg ? `<div class="split-shot split-shot--site">${picture(c.siteImg, root, c.business.websiteImage.alt, { sizes: '(max-width: 640px) 100vw, 580px' })}</div>` : ''}
+          </div>`;
+
+// Current client projects, in the same boxes as the willbuilds.ai homepage: each scrolls sideways
+// through its panels. js/site.js runs the tabs and arrows; without it the box still scrolls.
+function clientBox(c) {
+  const shot = (img, alt, attrs = '') => `<a class="split-shot" href="${a(c.caseStudy)}"${attrs}>${picture(img, '', alt, { sizes: '(max-width: 640px) 100vw, 580px' })}</a>`;
+  const panels = [
+    ['the project', `<div class="split">
+            <div class="split-text">
+              <h4 class="panel-title"><a href="${a(c.caseStudy)}">${t(c.title)}</a></h4>
+              <p class="panel-desc">${t(c.description)}</p>
+              <div class="panel-foot">
+                <a class="btn btn--primary" href="${a(c.caseStudy)}">read the case study ${arrow}</a>
+                ${status(c, 'status: ')}
+              </div>
+            </div>
+            ${c.img ? shot(c.img, '', ' tabindex="-1" aria-hidden="true"') : ''}
+          </div>`],
+    ...c.spotlight.map((s) => [s.tab, `<div class="split">
+            <div class="split-text">
+              <h4 class="panel-title">${t(s.title)}</h4>
+              <p class="panel-desc">${t(s.text)}</p>
+            </div>
+            ${shot(s.img, s.image.alt)}
+          </div>`]),
+    (c.highlights?.length || c.stats?.length) && ['what it does', `${c.highlights?.length ? `<dl class="points">
+            ${c.highlights.map((h) => `<div><dt>${t(h.label)}</dt><dd>${t(h.text)}</dd></div>`).join('\n            ')}
+          </dl>` : ''}
+          ${statsHtml(c.stats)}`],
+    c.business && ['the business', businessHtml(c, '', `<h4 class="panel-title">${t(c.name)}</h4>`)],
+  ].filter(Boolean);
+  const name = a(c.name);
+  return `<section class="client" aria-labelledby="${a(c.slug)}-name" data-slider>
+      <div class="client-head">
+        <h3 class="client-name" id="${a(c.slug)}-name">${logoHtml(c, '')}</h3>
+        <div class="slider-nav" data-slider-nav hidden>
+          <div class="slider-tabs" role="group" aria-label="${name}: choose what to see">
+            ${panels.map(([label], i) => `<button class="chip" type="button" data-slide-to="${i}" aria-pressed="${i === 0}">${t(label)}</button>`).join('\n            ')}
+          </div>
+          <div class="slider-arrows">
+            <button class="btn" type="button" data-step="-1" aria-label="${name}: previous">&larr;</button>
+            <button class="btn" type="button" data-step="1" aria-label="${name}: next">&rarr;</button>
+          </div>
+        </div>
+      </div>
+      <ul class="panels" tabindex="0" role="group" aria-label="${name}, scrolls left and right" data-track>
+        ${panels.map(([, html]) => `<li class="panel">
+          ${html}
+        </li>`).join('\n        ')}
+      </ul>
+    </section>`;
+}
+
+const currentBand = ({ command, title, clients }) => `<section class="band clients" aria-labelledby="current-title">
+  <div class="wrap">
+    <p class="sect-cmd" aria-hidden="true">${escText(command)}</p>
+    <h2 class="group-title" id="current-title">${t(title)}</h2>
+    ${clients.map(clientBox).join('\n    ')}
+  </div>
+</section>
+
+`;
+
 // ---------- home ----------
 export function homePage(site, { projects, home }) {
   const featured = projects.filter((p) => p.featured).slice(0, 6);
@@ -122,7 +197,7 @@ export function homePage(site, { projects, home }) {
   ${home.jump ? jumpControls(home.jump) : ''}
 </section>
 
-<section class="band" aria-labelledby="work-title">
+${home.current?.clients.length ? currentBand(home.current) : ''}<section class="band" aria-labelledby="work-title">
   <div class="wrap">
     <p class="sect-cmd" aria-hidden="true">$ ls ./work</p>
     <h2 class="group-title" id="work-title">Work</h2>
@@ -152,7 +227,7 @@ ${contactBand(site, home)}`;
   return layout(site, {
     root: '', path: '', title: `${site.author} — Software engineer, educator, and builder`,
     description: 'Will Malfeld builds software and learning experiences where technology, education and action sports meet. See projects, case studies and background.',
-    active: 'home:page', content, scripts: home.jump ? ['js/jump.js'] : [], source: 'content/projects/ and content/pages/home.json',
+    active: 'home:page', content, scripts: home.jump ? ['js/jump.js'] : [], source: 'content/projects/, content/pages/home.json and content/pages/clients.json',
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: site.author, url },
       { '@context': 'https://schema.org', '@type': 'Person', name: site.author, url, jobTitle: 'Software engineer and educator', sameAs: [site.contact.linkedin, site.contact.github].filter(Boolean) },
@@ -189,16 +264,23 @@ export function workPage(site, { projects, home }) {
 ${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'work/', title: `Work — ${site.author}`, active: 'work:page', content, source: 'content/projects/',
-    description: 'Products, client projects, educational tools and experiments by Will Malfeld, including Mathlete MTB and a training platform for University Bicycles.',
+    description: 'Products, client projects, educational tools and experiments by Will Malfeld, including a training platform for University Bicycles and a math program for World Class Academy.',
   });
 }
+
+// A client case study opens like the ones on willbuilds.ai: screenshot, numbers, then the business.
+const clientIntro = (p, root) => `${p.cover ? `<figure class="fig fig--wide">${picture(p.cover, root, p.coverAlt, { eager: true, sizes: '(max-width: 940px) 100vw, 880px' })}${p.coverCaption ? `<figcaption>${t(p.coverCaption)}</figcaption>` : ''}</figure>` : ''}
+    ${statsHtml(p.clientBox.stats)}
+    ${p.clientBox.business ? `<h2 id="about-the-business">about ${t(p.clientBox.name)}</h2>
+    ${businessHtml(p.clientBox, root, logoHtml(p.clientBox, root))}` : ''}`;
 
 export function projectPage(site, p, next) {
   const root = '../../';
   const dates = [p.startDate, p.endDate].filter(Boolean).join(' – ');
-  const rows = [['Status', status(p)], ['Role', t(p.role)], ['Built for', p.client && p.client !== p.title ? t(p.client) : ''], ['Dates', t(dates)], ['Built with', t(p.technologies.join(', '))]].filter(([, v]) => v);
-  const showCover = p.cover && !p.html.includes(imgUrl(p.cover, root));
-  const long = p.headings.length >= 4;
+  const rows = [['Status', status(p)], ['Role', t(p.role)], ['Built for', p.client && p.client !== p.title ? t(p.client) : ''], ['Access', t(p.access)], ['Dates', t(dates)], ['Built with', t(p.technologies.join(', '))]].filter(([, v]) => v);
+  const box = p.clientBox;
+  const showCover = !box && p.cover && !p.html.includes(imgUrl(p.cover, root));
+  const long = !box && p.headings.length >= 4;
   const content = `<article class="project">
 <div class="page-head case-head">
   <div class="wrap">
@@ -212,11 +294,13 @@ export function projectPage(site, p, next) {
   </div>
 </div>
 ${showCover ? `<div class="wrap case-cover">${picture(p.cover, root, p.coverAlt, { eager: true, sizes: '(max-width: 1240px) 100vw, 1240px' })}</div>` : ''}
-<div class="wrap case${long ? ' case--long' : ''}">
+<div class="wrap case${long ? ' case--long' : ''}${box ? ' case--client' : ''}">
   ${long ? `<nav class="toc" aria-label="On this page"><ul>${p.headings.map((h) => `<li><a href="#${h.id}">${t(h.text)}</a></li>`).join('')}</ul></nav>` : ''}
   <div class="copy" data-gallery>
     ${p.problem && p.solution ? `<dl class="brief"><div><dt>Problem</dt><dd>${t(p.problem)}</dd></div><div><dt>Approach</dt><dd>${t(p.solution)}</dd></div></dl>` : ''}
+    ${box ? clientIntro(p, root) : ''}
 ${p.html}
+    ${box && p.tags.length ? `<h2 id="tags">tags</h2>\n    <ul class="tags">${p.tags.map((x) => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
   </div>
 </div>
 </article>

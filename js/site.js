@@ -1,4 +1,4 @@
-// Site enhancements: mobile menu, project filters, writing filters, photo viewer.
+// Site enhancements: mobile menu, project filters, current-project boxes, writing filters, photo viewer.
 // Everything here is optional: pages are fully readable without JavaScript.
 (function () {
   'use strict';
@@ -69,6 +69,37 @@
     var wanted = new URLSearchParams(location.search).get('type');
     if (wanted && filterBtns.some(function (b) { return b.dataset.filter === wanted; })) applyFilter(wanted);
   }
+
+  // ---------- home: current projects ----------
+  // Each box already scrolls by touch, trackpad and keyboard. This runs its tabs
+  // and arrows, and keeps the tabs in step with the scroll position.
+  document.querySelectorAll('[data-slider]').forEach(function (slider) {
+    var track = slider.querySelector('[data-track]');
+    var slides = Array.prototype.slice.call(track.children);
+    var tabs = Array.prototype.slice.call(slider.querySelectorAll('[data-slide-to]'));
+    var arrows = Array.prototype.slice.call(slider.querySelectorAll('[data-step]'));
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+    var current = 0;
+    var mark = function (index) {
+      current = index;
+      tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === index)); });
+      arrows.forEach(function (b) { b.setAttribute('aria-disabled', String(!slides[index + Number(b.dataset.step)])); });
+    };
+    var go = function (index) {
+      if (slides[index]) track.scrollTo({ left: slides[index].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    var follow = function () {
+      var gaps = slides.map(function (s) { return Math.abs(s.offsetLeft - track.scrollLeft); });
+      var index = gaps.indexOf(Math.min.apply(null, gaps));
+      if (index !== current) mark(index);
+    };
+    tabs.forEach(function (b) { b.addEventListener('click', function () { go(Number(b.dataset.slideTo)); }); });
+    arrows.forEach(function (b) { b.addEventListener('click', function () { go(current + Number(b.dataset.step)); }); });
+    track.addEventListener('scroll', follow, { passive: true });
+    slider.querySelector('[data-slider-nav]').hidden = false;
+    mark(0);
+    follow();
+  });
 
   // ---------- writing: topic filters + search ----------
   var grid = document.querySelector('[data-grid]');

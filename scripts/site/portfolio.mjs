@@ -6,7 +6,7 @@ import { parseFrontmatter, renderBody } from '../writing/markdown.mjs';
 import { imageSize } from '../writing/images.mjs';
 import * as tpl from './templates.mjs';
 
-export const STATUSES = ['active', 'pilot', 'completed', 'experiment', 'archived'];
+export const STATUSES = ['active', 'live', 'pilot', 'completed', 'experiment', 'archived'];
 const TYPES = ['client', 'product', 'education', 'personal', 'experiment'];
 const CONTENT = ['ready', 'needs-content', 'draft'];
 export const CATEGORIES = ['Software', 'Education', 'AI & Automation', 'Action Sports'];
@@ -75,11 +75,11 @@ export function loadPortfolio({ root, includeDrafts = false }) {
     const rendered = page ? markdown(body, slug, where, '../../') : { html: '', headings: [] };
     projects.push({
       slug, page, links,
-      title: String(d.title), shortDescription: String(d.shortDescription), problem: d.problem || '', solution: d.solution || '',
+      title: String(d.title), shortDescription: String(d.shortDescription), summary: d.summary || '', access: d.access || '', tags: list(d.tags), problem: d.problem || '', solution: d.solution || '',
       role: d.role || '', client: d.clientOrOrganization || '', status: d.status, statusNote: d.statusNote || '', type: d.projectType,
       categories: list(d.categories), technologies: list(d.technologies), startDate: d.startDate || '', endDate: d.endDate || '',
       featured: d.featured === true, order: Number(d.order) || 99,
-      cover: d.coverImage ? image(String(d.coverImage), slug, where) : null, coverAlt: d.coverAlt || '', coverPosition: d.coverPosition || '',
+      cover: d.coverImage ? image(String(d.coverImage), slug, where) : null, coverAlt: d.coverAlt || '', coverCaption: d.coverCaption || '', coverPosition: d.coverPosition || '',
       unpublished: d.contentStatus === 'draft' || (d.contentStatus !== 'ready' && page),
       html: rendered.html, headings: rendered.headings,
     });
@@ -110,6 +110,19 @@ export function loadPortfolio({ root, includeDrafts = false }) {
     if (video && !existsSync(join(root, video.src))) errors.push(`${where}: video not found: ${video.src}`);
     home.outside = { ...home.outside, video: video && { ...video, posterImg: image(video.poster, '', where) }, photos: (photos || []).map((p) => ({ ...p, img: image(p.src, '', where) })) };
   }
+  // The homepage's "Current Projects" boxes. Without the file, the section is left out.
+  if (existsSync(join(root, 'content/pages/clients.json'))) {
+    const where = 'content/pages/clients.json';
+    const data = json('clients');
+    const img = (src) => image(src, '', where);
+    home.current = { ...data, clients: (data.clients || []).map((c) => ({
+      ...c, logoImg: c.logo && img(c.logo), img: c.image && img(c.image),
+      spotlight: (c.spotlight || []).map((s) => ({ ...s, img: img(s.image.src) })),
+      siteImg: c.business?.websiteImage && img(c.business.websiteImage.src),
+    })) };
+  }
+  // A project with an entry there gets the client layout on its own page too.
+  for (const p of projects) p.clientBox = home.current?.clients.find((c) => c.slug === p.slug);
   const resume = json('resume');
   if (resume.pdf && !existsSync(join(root, resume.pdf))) errors.push(`content/pages/resume.json: pdf not found: ${resume.pdf}`);
   const about = md('about');

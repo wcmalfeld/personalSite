@@ -59,9 +59,9 @@ test('todo notes are collected but never rendered', () => {
 
 test('invalid project details are reported clearly', () => {
   const { errors } = loadPortfolio({ root: fixture({
-    'bad.md': project({ status: 'live', projectType: 'startup', categories: '[Synergy]', coverImage: 'x.jpg', externalLinks: '"No link"' }),
+    'bad.md': project({ status: 'shipped', projectType: 'startup', categories: '[Synergy]', coverImage: 'x.jpg', externalLinks: '"No link"' }),
   }) });
-  for (const word of ['status "live"', 'projectType "startup"', 'category "Synergy"', 'coverAlt', 'externalLinks']) {
+  for (const word of ['status "shipped"', 'projectType "startup"', 'category "Synergy"', 'coverAlt', 'externalLinks']) {
     assert.ok(errors.some((e) => e.includes(word)), word);
   }
 });
@@ -71,4 +71,23 @@ test('featured projects come first, then by order', () => {
     'a.md': project({ order: 1 }), 'b.md': project({ order: 9, featured: true }), 'c.md': project({ order: 2, featured: true }),
   }) });
   assert.deepEqual(projects.map((x) => x.slug), ['c', 'b', 'a']);
+});
+
+test('clients.json adds a Current Projects box per client, and is optional', () => {
+  const root = fixture({ 'a.md': project() });
+  assert.doesNotMatch(buildPortfolio(site, loadPortfolio({ root })).get('index.html'), /data-slider/);
+  writeFileSync(join(root, 'content/pages/clients.json'), JSON.stringify({ command: '$ ls --current', title: 'Current Projects', clients: [{
+    slug: 'shop', name: 'Shop', title: 'Shop App', description: 'D', status: 'live', caseStudy: 'https://example.com/shop/',
+    stats: [{ value: '3"', label: 'grid' }], business: { about: 'A shop.' },
+  }] }));
+  const p = loadPortfolio({ root });
+  assert.deepEqual(p.errors, []);
+  const html = buildPortfolio(site, p).get('index.html');
+  assert.match(html, /\$ ls --current[\s\S]*Current Projects[\s\S]*Shop App[\s\S]*status: live[\s\S]*<dd>3"<\/dd>/);
+  assert.equal(html.match(/data-slide-to/g).length, 3);
+
+  // A project with the same slug gets the client layout on its own page.
+  writeFileSync(join(root, 'content/projects/shop.md'), project({ title: 'Shop App', status: 'live', projectType: 'client', access: 'private', tags: '[retail]' }));
+  const page = buildPortfolio(site, loadPortfolio({ root })).get('work/shop/index.html');
+  assert.match(page, /<dd>private<\/dd>[\s\S]*case--client[\s\S]*<dd>3"<\/dd>[\s\S]*about Shop[\s\S]*Body text[\s\S]*<li>retail<\/li>/);
 });

@@ -1,0 +1,214 @@
+{
+  "command": "$ ls ./clients --current",
+  "title": "Current Projects",
+  "clients": [
+    {
+      "slug": "university-bicycles",
+      "name": "University Bicycles",
+      "logo": "assets/work/university-bicycles/logo.png",
+      "logoHeight": 32,
+      "title": "University Bicycles Training Platform",
+      "description": "A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.",
+      "status": "live",
+      "caseStudy": "work/university-bicycles/",
+      "image": "assets/work/university-bicycles/learn-roadmap.jpg",
+      "spotlight": [
+        {
+          "tab": "practice",
+          "title": "Practice before the sales floor",
+          "text": "Staff chat with simulated customers who have a budget, a goal and a few details they only share if asked. They recommend a bike, explain why it fits, then see what went well and what to try next time.",
+          "image": {
+            "src": "assets/work/university-bicycles/ubikes-training.jpg",
+            "alt": "A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks"
+          }
+        },
+        {
+          "tab": "compare bikes",
+          "title": "Compare any bikes, side by side",
+          "text": "Staff pick any two or three bikes the shop has in the app, from any brand or category. They see who each bike suits, what a rider gives up by choosing it, and how the specs and prices differ.",
+          "image": {
+            "src": "assets/work/university-bicycles/compare-bikes.jpg",
+            "alt": "Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it's best for, who it's less ideal for and its tradeoffs"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Learn",
+          "text": "A six-stage roadmap, from kids' bikes to e-bikes."
+        },
+        {
+          "label": "Practice",
+          "text": "Conversations with simulated customers, each scored with feedback."
+        },
+        {
+          "label": "Coach",
+          "text": "Managers see who's ready for the sales floor and what to work on next."
+        }
+      ],
+      "stats": [
+        {
+          "value": "33",
+          "label": "bike models, in 69 builds"
+        },
+        {
+          "value": "168",
+          "label": "knowledge questions"
+        },
+        {
+          "value": "19",
+          "label": "lessons"
+        },
+        {
+          "value": "8",
+          "label": "practice customers"
+        }
+      ],
+      "business": {
+        "about": "University Bicycles has been a Boulder bike shop since 1985. At its store on Pearl Street it sells, rents, fits and repairs everything from kids' bikes to e-bikes, and it displays a museum of more than 50 bikes dating back to 1888.",
+        "website": "https://www.ubikes.com/",
+        "websiteImage": {
+          "src": "assets/work/university-bicycles/university-bicycles-website.jpg",
+          "alt": "The University Bicycles website, with the words: Since 1985, we've been supporting Boulder with unrelenting friendliness and expert service"
+        }
+      }
+    },
+    {
+      "slug": "mathlete-mtb",
+      "name": "World Class Academy",
+      "logo": "assets/work/mathlete-mtb/logo.svg",
+      "logoHeight": 30,
+      "title": "World Class Academy Math Program",
+      "description": "A learning platform built for World Class Academy. Student athletes take six courses, from Algebra 1 to Physics, all taught through the sport they already love.",
+      "status": "live",
+      "caseStudy": "work/mathlete-mtb/",
+      "image": "assets/work/mathlete-mtb/courses.jpg",
+      "spotlight": [
+        {
+          "tab": "lessons",
+          "title": "Physics on real trails",
+          "text": "Lessons use real riding footage. This one pauses a rider mid-trail and draws the forces over the video: gravity pulling down, the trail pushing up and the air pushing back. Then students try it themselves.",
+          "image": {
+            "src": "assets/work/mathlete-mtb/free-body-diagram.jpg",
+            "alt": "A video from a physics lesson, paused as a mountain biker rides down a dusty trail. A dashed box marks the system, rider plus bike, beside a free-body diagram of gravity, the trail pushing up and the air pushing back"
+          }
+        },
+        {
+          "tab": "coaching",
+          "title": "A team of math coaches",
+          "text": "Students can work one-on-one with a math coach, over video and a shared whiteboard. Our coaches connect math and physics to the sports students already love. This problem works out whether a rider will clear a jump or come up short.",
+          "image": {
+            "src": "assets/work/mathlete-mtb/coaching-whiteboard.jpg",
+            "alt": "Will Malfeld on a video call above a shared whiteboard of handwritten math, working out a jump's speed, peak height, landing time and landing distance, with a sketch of the jump"
+          }
+        },
+        {
+          "tab": "skills",
+          "title": "A map of every skill",
+          "text": "Each student has a skill tree that connects the math and physics they're learning. Mastering one skill unlocks the next, and the tree always suggests where to go from here. Teachers can open it too, to see who needs help.",
+          "image": {
+            "src": "assets/work/mathlete-mtb/skill-tree-map.jpg",
+            "alt": "Part of the skill tree: Algebra and Functions and Graphs skills joined by dotted trails, with Systems of Equations and Linear Equations and Functions in progress"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Students",
+          "text": "Courses and interactive labs built around mountain biking."
+        },
+        {
+          "label": "Teachers",
+          "text": "Ready-to-teach lesson plans, classes and assignments."
+        },
+        {
+          "label": "Schools",
+          "text": "A private workspace with their own members, classes and records."
+        }
+      ],
+      "stats": [
+        {
+          "value": "6",
+          "label": "courses, from Algebra 1 to Physics"
+        },
+        {
+          "value": "59",
+          "label": "units"
+        },
+        {
+          "value": "277",
+          "label": "topics"
+        },
+        {
+          "value": "154",
+          "label": "50-minute lesson plans"
+        }
+      ],
+      "business": {
+        "about": "World Class Academy is an accredited, nonprofit high school for student athletes. Students travel the world with their teachers and coaches, keeping up their classes while they train in mountain biking, climbing, kayaking, kiteboarding, surfing or snow sports.",
+        "website": "https://worldclassacademy.com/",
+        "websiteImage": {
+          "src": "assets/work/mathlete-mtb/world-class-academy-website.jpg",
+          "alt": "The World Class Academy website, with the school's name over a mountain at dusk"
+        }
+      }
+    },
+    {
+      "slug": "energy-innovations",
+      "name": "Energy Innovations",
+      "logo": "assets/work/energy-innovations/logo.png",
+      "logoHeight": 24,
+      "title": "Energy Innovations HVAC Workspace",
+      "description": "A custom workspace for Energy Innovations in Boulder. It follows each house from the architect's plans, through design and testing, to the client's finished package.",
+      "status": "live",
+      "caseStudy": "work/energy-innovations/",
+      "image": "assets/work/energy-innovations/energy-innovations.jpg",
+      "spotlight": [
+        {
+          "tab": "design tools",
+          "title": "Cutting-edge HVAC design tools",
+          "text": "Engineers trace each room right on the architect's plans, on a grid that snaps to 3 inches. Those rooms feed one digital record of the house, which carries through to heating and cooling loads, equipment and ducts. When the plans change, the work that depends on them is flagged.",
+          "image": {
+            "src": "assets/work/energy-innovations/energy-innovations-rooms.jpg",
+            "alt": "Two rooms outlined over an architect's floor plan in the Energy Innovations workspace: a master bedroom in blue and a master bath in orange, on a fine blue grid"
+          }
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Plan",
+          "text": "Draw rooms over the architect's plans, and their sizes go into the building record."
+        },
+        {
+          "label": "Design",
+          "text": "Heating and cooling loads, equipment and ducts, all working from that one record."
+        },
+        {
+          "label": "Deliver",
+          "text": "Field tests, reviews and finished packages, sent through a client portal."
+        }
+      ],
+      "stats": [
+        {
+          "value": "19",
+          "label": "sections in every project, from plans to packages"
+        },
+        {
+          "value": "6",
+          "label": "roles, from owner to outside client"
+        },
+        {
+          "value": "3\"",
+          "label": "grid for drawing rooms to scale"
+        },
+        {
+          "value": "1,300+",
+          "label": "automated tests"
+        }
+      ],
+      "business": {
+        "about": "Energy Innovations is a home energy company in Boulder. It designs heating and cooling systems, rates how efficiently homes use energy (HERS ratings), and inspects and tests houses to see how they really perform."
+      }
+    }
+  ]
+}

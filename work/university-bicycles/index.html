@@ -4,16 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>University Bicycles — Will Malfeld</title>
-<meta name="description" content="A training app where bike-shop staff learn the range, compare similar bikes across brands, and practice on simulated customers.">
+<title>University Bicycles Training Platform — Will Malfeld</title>
+<meta name="description" content="A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.">
 <link rel="canonical" href="https://www.willmalfeld.com/work/university-bicycles/">
 <meta property="og:site_name" content="Will Malfeld">
 <meta property="og:type" content="article">
-<meta property="og:title" content="University Bicycles">
-<meta property="og:description" content="A training app where bike-shop staff learn the range, compare similar bikes across brands, and practice on simulated customers.">
+<meta property="og:title" content="University Bicycles Training Platform">
+<meta property="og:description" content="A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.">
 <meta property="og:url" content="https://www.willmalfeld.com/work/university-bicycles/">
-<meta property="og:image" content="https://www.willmalfeld.com/assets/work/university-bicycles/practice-conversation.webp">
-<meta property="og:image:alt" content="A practice conversation in the training app. Riley, a simulated customer, wants a first gravel bike and shares details as the associate asks">
+<meta property="og:image" content="https://www.willmalfeld.com/assets/work/university-bicycles/learn-roadmap.jpg">
+<meta property="og:image:alt" content="The Learn page in the University Bicycles training app: 1 of 6 categories complete, with a winding route from Kids Bikes, completed, to Town Bikes, where the shop&#39;s bike is waiting">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5F3ED">
 <link rel="icon" href="../../assets/site/icon.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"University Bicycles","description":"A training app where bike-shop staff learn the range, compare similar bikes across brands, and practice on simulated customers.","url":"https://www.willmalfeld.com/work/university-bicycles/","author":{"@type":"Person","name":"Will Malfeld","url":"https://www.willmalfeld.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"University Bicycles Training Platform","description":"A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.","url":"https://www.willmalfeld.com/work/university-bicycles/","author":{"@type":"Person","name":"Will Malfeld","url":"https://www.willmalfeld.com/"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,44 +46,77 @@
 <div class="page-head case-head">
   <div class="wrap">
     <p class="crumb"><a href="../">work</a> / university-bicycles</p>
-    <h1>University Bicycles</h1>
-    <p class="lead">A training app where bike-shop staff learn the range, compare similar bikes across brands, and practice on simulated customers.</p>
+    <h1>University Bicycles Training Platform</h1>
+    <p class="lead">A custom training app for University Bicycles in Boulder. Staff follow a six-stage roadmap to learn the bikes, then practice with simulated customers before they meet real ones.</p>
     <dl class="case-meta">
-      <div><dt>Status</dt><dd><span class="status status--active">active</span></dd></div>
-      <div><dt>Role</dt><dd>Software developer, working directly with the shop</dd></div>
-      <div><dt>Built for</dt><dd>University Bicycles, Boulder</dd></div>
+      <div><dt>Status</dt><dd><span class="status status--live">live</span></dd></div>
+      <div><dt>Built for</dt><dd>University Bicycles, Boulder, Colorado</dd></div>
+      <div><dt>Access</dt><dd>private, by invitation only</dd></div>
       <div><dt>Built with</dt><dd>Next.js, React, TypeScript, Tailwind CSS, Supabase (Postgres), Render</dd></div>
     </dl>
     
   </div>
 </div>
-<div class="wrap case-cover"><img src="../../assets/work/university-bicycles/practice-conversation.webp" srcset="../../assets/work/university-bicycles/practice-conversation-800.webp 800w, ../../assets/work/university-bicycles/practice-conversation.webp 1600w" sizes="(max-width: 1240px) 100vw, 1240px" alt="A practice conversation in the training app. Riley, a simulated customer, wants a first gravel bike and shares details as the associate asks" width="1600" height="1221" fetchpriority="high" decoding="async"></div>
-<div class="wrap case case--long">
-  <nav class="toc" aria-label="On this page"><ul><li><a href="#the-problem">The problem</a></li><li><a href="#learning-the-bikes">Learning the bikes</a></li><li><a href="#practicing-the-conversation">Practicing the conversation</a></li><li><a href="#coaching-the-team">Coaching the team</a></li><li><a href="#where-it-stands">Where it stands</a></li></ul></nav>
+
+<div class="wrap case case--client">
+  
   <div class="copy" data-gallery>
-    <dl class="brief"><div><dt>Problem</dt><dd>A new hire has a large, varied catalog to learn, and rarely a chance to practice before a real customer is standing there.</dd></div><div><dt>Approach</dt><dd>A private web app that teaches the bikes, groups comparable models, and lets staff rehearse the conversation.</dd></div></dl>
-<p>A web-based training and product-discovery tool, designed to help bike-shop staff build product knowledge, understand the range, and guide customers toward the right bike.</p>
-<h2 id="the-problem">The problem</h2>
-<p>University Bicycles sells everything from kids’ balance bikes to electric mountain bikes, and one model can come in several builds at very different prices. The knowledge a new associate needs is spread across manufacturer websites, product pages and the heads of experienced staff.</p>
-<p>Knowing the specs is only half the job. The other half is listening to someone and explaining why a particular bike suits them.</p>
-<h2 id="learning-the-bikes">Learning the bikes</h2>
-<p>Staff work through a six-stage roadmap: kids, town, gravel, road, mountain and e-bikes. Passing one stage opens the next.</p>
-<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/learning-roadmap.webp" data-lightbox data-caption="The learning roadmap"><img src="../../assets/work/university-bicycles/learning-roadmap.webp" alt="Roadmap stages three to six: gravel bikes completed, road bikes ready to start, mountain bikes and e-bikes locked" width="1600" height="1187" loading="lazy" decoding="async"></a><figcaption><span class="cap">The learning roadmap</span></figcaption></figure>
-<p>Each bike page covers what the bike is, who it suits and who it doesn’t. <strong>Similar bikes are grouped across brands</strong>, with what a rider gives up by choosing one over another. That makes it possible to learn by category and customer need, instead of memorizing disconnected lists.</p>
-<h2 id="practicing-the-conversation">Practicing the conversation</h2>
-<p>Associates chat with a simulated customer who has a budget, a goal, and a few details they only share if asked. Then they recommend a bike and explain the choice.</p>
-<p>Scoring follows written rules, so the same conversation always earns the same result. It rewards listening and honest fit. Recommending a pricier bike never earns more.</p>
-<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/practice-debrief.webp" data-lightbox data-caption="The debrief after a practice conversation. The person and results shown are made up."><img src="../../assets/work/university-bicycles/practice-debrief.webp" alt="A practice debrief scoring 53 of 100, split into four areas, with what to work on next, what went well and what the associate could have asked" width="1760" height="1316" loading="lazy" decoding="async"></a><figcaption><span class="cap">The debrief after a practice conversation. The person and results shown are made up.</span></figcaption></figure>
-<figure class="fig fig--pair"><div class="fig-row"><figure class="fig-cell" style="flex-grow:0.596"><a class="fig-frame" href="../../assets/work/university-bicycles/phone-conversation.webp" data-lightbox data-caption="Practice on a phone"><img src="../../assets/work/university-bicycles/phone-conversation.webp" alt="A practice conversation on a phone: the associate asks Riley&#39;s name, then where Riley plans to ride" width="820" height="1375" loading="lazy" decoding="async"></a><figcaption><span class="cap">Practice on a phone</span></figcaption></figure><figure class="fig-cell" style="flex-grow:0.596"><a class="fig-frame" href="../../assets/work/university-bicycles/phone-roadmap.webp" data-lightbox data-caption="The roadmap on a phone"><img src="../../assets/work/university-bicycles/phone-roadmap.webp" alt="The learning roadmap on a phone, with one of six categories complete" width="820" height="1375" loading="lazy" decoding="async"></a><figcaption><span class="cap">The roadmap on a phone</span></figcaption></figure></div></figure>
-<h2 id="coaching-the-team">Coaching the team</h2>
-<p>Managers can see strengths, gaps and practice results in one place. The app can show that someone has met the shop’s standard, but only a manager who has watched them with customers can certify them.</p>
-<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/team-page.webp" data-lightbox data-caption="The Team page. The people and results shown are made up."><img src="../../assets/work/university-bicycles/team-page.webp" alt="The Team page: a table of five made-up associates with readiness, progress by bike category and latest practice score" width="1600" height="1196" loading="lazy" decoding="async"></a><figcaption><span class="cap">The Team page. The people and results shown are made up.</span></figcaption></figure>
-<h2 id="where-it-stands">Where it stands</h2>
-<p>I demoed the app to the shop in December 2026, and staff rollout is next. The app is private, so everything pictured here uses invented people and results.</p>
+    
+    <figure class="fig fig--wide"><img src="../../assets/work/university-bicycles/learn-roadmap.jpg" srcset="../../assets/work/university-bicycles/learn-roadmap-800.jpg 800w, ../../assets/work/university-bicycles/learn-roadmap.jpg 1534w" sizes="(max-width: 940px) 100vw, 880px" alt="The Learn page in the University Bicycles training app: 1 of 6 categories complete, with a winding route from Kids Bikes, completed, to Town Bikes, where the shop&#39;s bike is waiting" width="1534" height="958" fetchpriority="high" decoding="async"><figcaption>The learning roadmap. The shop’s bike rides to the next stage as each one is passed.</figcaption></figure>
+    <dl class="stats">
+            <div><dt>bike models, in 69 builds</dt><dd>33</dd></div>
+            <div><dt>knowledge questions</dt><dd>168</dd></div>
+            <div><dt>lessons</dt><dd>19</dd></div>
+            <div><dt>practice customers</dt><dd>8</dd></div>
+          </dl>
+    <h2 id="about-the-business">about University Bicycles</h2>
+    <div class="split">
+            <div class="split-text">
+              <img class="biz-logo" src="../../assets/work/university-bicycles/logo.png" alt="University Bicycles" width="733" height="205" style="max-height:32px">
+              <p class="panel-desc">University Bicycles has been a Boulder bike shop since 1985. At its store on Pearl Street it sells, rents, fits and repairs everything from kids’ bikes to e-bikes, and it displays a museum of more than 50 bikes dating back to 1888.</p>
+              <p class="biz-link"><a href="https://www.ubikes.com/">visit ubikes.com <span aria-hidden="true">&rarr;</span></a></p>
+            </div>
+            <div class="split-shot split-shot--site"><img src="../../assets/work/university-bicycles/university-bicycles-website.jpg" srcset="../../assets/work/university-bicycles/university-bicycles-website-800.jpg 800w, ../../assets/work/university-bicycles/university-bicycles-website.jpg 1600w" sizes="(max-width: 640px) 100vw, 580px" alt="The University Bicycles website, with the words: Since 1985, we&#39;ve been supporting Boulder with unrelenting friendliness and expert service" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          </div>
+<h2 id="overview">overview</h2>
+<p>A new hire at a bike shop has a lot to learn. University Bicycles sells everything from kids’ balance bikes to electric mountain bikes, and one model can come in several builds at very different prices. Knowing the specs is only half the job. The other half is listening to a customer and explaining why a bike suits them.</p>
+<p>I built the shop a private app that teaches both. Staff learn the bikes the shop carries, then practice with simulated customers who have a budget, a goal and a few details they only share if asked. Managers can see who is ready for the sales floor and what each person should work on next.</p>
+<p>The app is live and was demoed to the shop in December 2026. Staff rollout is next.</p>
+<h2 id="problem">problem</h2>
+<p>Product knowledge in a bike shop is usually spread across manufacturer websites, product pages, experienced staff and hallway conversations. That makes it hard for a new associate to tell similar bikes apart, to know what changes from one build to the next, or to turn specs into words a customer cares about. And there’s rarely a way to practice without a real customer standing there.</p>
+<h2 id="built-with-the-shop">built with the shop</h2>
+<p>The app is built around how University Bicycles sells, and the shop shaped it from the start.</p>
+<ul><li><strong>The shop decides what’s true.</strong> Bikes, lessons and customers go live only after a shop admin approves them.</li><li><strong>The training reflects the shop’s values.</strong> Learning a customer’s name is part of what makes the shop special, so practice customers don’t give theirs until the associate asks.</li><li><strong>Feedback becomes features quickly.</strong> The project went from first commit to live demo in three days, and requests from the shop have gone live the same day.</li></ul>
+<h2 id="learn-the-bikes">learn the bikes</h2>
+<p>New hires follow a roadmap of six stages: Kids, Town, Gravel, Road, Mountain and E-Bikes. They take on one kind of bike at a time, so nobody has to learn the whole shop at once.</p>
+<ul><li><strong>One stage at a time:</strong> finishing a stage’s lesson and scoring 80% or more on its final check opens the next one.</li><li><strong>Progress you can see:</strong> the route fills in as stages are passed, and the bike from the shop’s logo rides to the next one.</li><li><strong>Clear bike pages:</strong> what each bike is, who it suits, who it doesn’t, and what to say about it, with real photos.</li><li><strong>Quick knowledge checks:</strong> missed questions come back later, so learning sticks.</li></ul>
+<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/six-stages.jpg" data-lightbox data-caption="The learning roadmap as a manager sees it, with every stage open. New hires open them one at a time."><img src="../../assets/work/university-bicycles/six-stages.jpg" alt="The learning roadmap in the University Bicycles training app: Kids Bikes completed, Town Bikes and Gravel Bikes ready to start, joined by a winding route with the shop&#39;s bike at stage two" width="1474" height="954" loading="lazy" decoding="async"></a><figcaption><span class="cap">The learning roadmap as a manager sees it, with every stage open. New hires open them one at a time.</span></figcaption></figure>
+<h2 id="compare-any-bikes">compare any bikes</h2>
+<p>A customer is often choosing between two or three bikes, and they may come from different brands. Staff can pick any two or three bikes the shop has in the app, in any category, and see them side by side.</p>
+<ul><li><strong>Start with the rider:</strong> each bike shows who it’s best for, who it’s less ideal for, and what someone gives up by choosing it.</li><li><strong>See what’s different:</strong> the app lines up the specs, then lists what differs, what’s the same and what hasn’t been confirmed yet.</li><li><strong>Compare fairly:</strong> staff can choose a specific build of each bike, so a top build isn’t judged against a basic one. Prices show the date they were checked.</li><li><strong>Get a head start:</strong> the shop groups similar bikes from different brands, with its own view on why to consider each one.</li></ul>
+<p>The app never picks a winner. That’s for the associate and the customer to work out together.</p>
+<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/compare-bikes.jpg" data-lightbox data-caption="Three trail bikes from three brands, compared by who they suit before the specs."><img src="../../assets/work/university-bicycles/compare-bikes.jpg" alt="Three trail bikes side by side in the University Bicycles training app, the Santa Cruz Hightower, Specialized Stumpjumper 15 EVO and Pivot Trailcat LT, each with a photo, why to consider it, who it&#39;s best for, who it&#39;s less ideal for and its tradeoffs" width="988" height="921" loading="lazy" decoding="async"></a><figcaption><span class="cap">Three trail bikes from three brands, compared by who they suit before the specs.</span></figcaption></figure>
+<h2 id="practice-with-customers">practice with customers</h2>
+<p>Staff chat with a simulated customer, ask questions, recommend up to three bikes and explain their choice. The score, out of 100, rewards listening and honest fit. Recommending a pricier bike never earns more.</p>
+<ul><li><strong>Discovery:</strong> did they ask about what matters?</li><li><strong>Fit:</strong> does the bike suit the rider and the budget?</li><li><strong>Knowledge:</strong> did they get the facts right?</li><li><strong>Communication:</strong> can they pick a clear, honest reply?</li></ul>
+<p>Then they see what went well, what they missed, and one thing to try next time.</p>
+<figure class="fig fig--pair"><div class="fig-row"><figure class="fig-cell" style="flex-grow:1.310"><a class="fig-frame" href="../../assets/work/university-bicycles/ubikes-training.jpg" data-lightbox data-caption="A practice conversation. The customer shares details only when asked."><img src="../../assets/work/university-bicycles/ubikes-training.jpg" alt="A practice conversation in the University Bicycles training app: Riley, a simulated customer who wants a first gravel bike, shares a name, riding plans and commuting needs as the associate asks" width="1760" height="1343" loading="lazy" decoding="async"></a><figcaption><span class="cap">A practice conversation. The customer shares details only when asked.</span></figcaption></figure><figure class="fig-cell" style="flex-grow:1.337"><a class="fig-frame" href="../../assets/work/university-bicycles/debrief.jpg" data-lightbox data-caption="The debrief shows what went well and what to ask next time. The person and results shown are made up."><img src="../../assets/work/university-bicycles/debrief.jpg" alt="A practice debrief scoring 53 of 100, split into discovery, recommendation fit, product knowledge and communication, with what to work on next, what went well and questions the associate could have asked" width="1760" height="1316" loading="lazy" decoding="async"></a><figcaption><span class="cap">The debrief shows what went well and what to ask next time. The person and results shown are made up.</span></figcaption></figure></div></figure>
+<h2 id="coach-the-team">coach the team</h2>
+<ul><li><strong>See the whole team:</strong> strengths, gaps and practice results in one place. Managers can read a practice conversation and see exactly what someone missed.</li><li><strong>Certify people in person:</strong> the app shows when someone has met the shop’s standard, but only a manager who has watched them with customers can certify them.</li><li><strong>Keep content current:</strong> admins edit bikes, lessons and customers themselves, with no developer needed.</li><li><strong>Catch problems early:</strong> staff can report a mistake on any bike page, and the app flags facts and prices that are due for another check.</li></ul>
+<figure class="fig fig--wide"><a class="fig-frame" href="../../assets/work/university-bicycles/team.jpg" data-lightbox data-caption="The Team page shows managers who needs help, and with what. The people and results in these screenshots are made up."><img src="../../assets/work/university-bicycles/team.jpg" alt="The Team page: a table of five made-up associates with their readiness, their progress in each bike category and their latest practice score" width="1760" height="1316" loading="lazy" decoding="async"></a><figcaption><span class="cap">The Team page shows managers who needs help, and with what. The people and results in these screenshots are made up.</span></figcaption></figure>
+<h2 id="built-on-trust">built on trust</h2>
+<ul><li><strong>No invented facts.</strong> Bike details come with a source and a date. If something hasn’t been confirmed, the page says “Not verified”.</li><li><strong>No AI guesswork in the scoring.</strong> Practice customers follow written rules, so the same conversation always earns the same score.</li><li><strong>Real photos only.</strong> There are no AI-generated bike images.</li><li><strong>Private by design.</strong> Staff see only what their role allows, and the database enforces that as well as the app.</li></ul>
+<h2 id="works-on-a-phone">works on a phone</h2>
+<p>Staff can learn and practice on a phone, tablet or computer. More than 700 automated tests cover all three, in Chrome, Firefox and Safari engines, along with accessibility checks on the main screens.</p>
+<figure class="fig fig--pair"><div class="fig-row"><figure class="fig-cell" style="flex-grow:0.596"><a class="fig-frame" href="../../assets/work/university-bicycles/phone-conversation.jpg" data-lightbox data-caption="Practice on a phone."><img src="../../assets/work/university-bicycles/phone-conversation.jpg" alt="A practice conversation on a phone: the associate asks Riley&#39;s name, then where Riley plans to ride" width="820" height="1375" loading="lazy" decoding="async"></a><figcaption><span class="cap">Practice on a phone.</span></figcaption></figure><figure class="fig-cell" style="flex-grow:0.596"><a class="fig-frame" href="../../assets/work/university-bicycles/phone-roadmap.jpg" data-lightbox data-caption="The roadmap on a phone."><img src="../../assets/work/university-bicycles/phone-roadmap.jpg" alt="The learning roadmap on a phone, with one of six categories complete" width="820" height="1375" loading="lazy" decoding="async"></a><figcaption><span class="cap">The roadmap on a phone.</span></figcaption></figure></div></figure>
+<h2 id="what-s-next">what’s next</h2>
+<p>The first associates get their invitations, and a pilot begins. It will look at how long new associates take to become ready, how their knowledge and practice scores change, and whether managers get fewer repeat questions. More bikes, practice customers and comparisons will follow.</p>
+    <h2 id="tags">tags</h2>
+    <ul class="tags"><li>staff-training</li><li>retail</li><li>sales-coaching</li><li>small-business</li></ul>
   </div>
 </div>
 </article>
-<nav class="next" aria-label="Next project"><a href="../world-class-academy/"><span class="wrap"><span class="next-label">Next project</span><span class="next-title">World Class Academy <span aria-hidden="true">&rarr;</span></span></span></a></nav>
+<nav class="next" aria-label="Next project"><a href="../energy-innovations/"><span class="wrap"><span class="next-label">Next project</span><span class="next-title">Energy Innovations HVAC Workspace <span aria-hidden="true">&rarr;</span></span></span></a></nav>
 </main>
 <footer class="site-foot">
   <div class="wrap">

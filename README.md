@@ -17,7 +17,7 @@ Then commit and push. Don't edit the generated HTML by hand: the next build over
 
 ```
 content/projects/      one Markdown file per project
-content/pages/         home.json, about.md, now.md, resume.json
+content/pages/         home.json, clients.json, about.md, now.md, resume.json
 content/writing/       Field Notes essays + config.json (contact links, site URL)
 assets/work/<slug>/    images for each project
 assets/site/           hero photo, portrait, social share image, icon
@@ -32,6 +32,10 @@ index.html, work/, about/, now/, resume/, contact/, writing/, 404.html, sitemap.
 
 Edit `content/pages/now.md`, change `lastUpdated` to today, and run `npm run build`. The date never changes on its own.
 
+## Update Current Projects
+
+The client boxes on the homepage come from `content/pages/clients.json`, one entry per client, in order. Each client's case study is `content/projects/<slug>.md`, with the same `slug`; its page also shows the stats and business from `clients.json`. Both match willbuilds.ai, but the text and images are copies: when one site changes, update the other.
+
 ## Add a project
 
 1. Copy `content/projects/_template.md` to `content/projects/your-project.md`. The file name becomes the URL.
@@ -41,9 +45,10 @@ Edit `content/pages/now.md`, change `lastUpdated` to today, and run `npm run bui
 | Field | What it does |
 |---|---|
 | `contentStatus` | `ready` publishes it. `needs-content` lists it without a page of its own. `draft` hides it everywhere except the local preview. |
-| `status` | `active`, `pilot`, `completed`, `experiment` or `archived`. `statusNote` adds a short detail. |
+| `status` | `active`, `live`, `pilot`, `completed`, `experiment` or `archived`. `statusNote` adds a short detail. |
 | `projectType` | `client`, `product`, `education`, `personal` or `experiment` (experiments get their own filter). |
 | `categories` | Any of `Software`, `Education`, `AI & Automation`, `Action Sports`. |
+| `summary`, `access`, `tags`, `coverCaption` | Optional. `summary` is a shorter line for cards and rows; the others show on the project's page (`tags` and `coverCaption` only for client case studies). |
 | `featured`, `order` | Featured projects come first, lowest `order` first. The first two get cards; the rest are rows. |
 | `page: false` | A smaller build: listed on the Work page with its links, but no page of its own. |
 | `coverImage`, `coverAlt` | A real screenshot, about 16:10. Leave both out if there isn't one; the project still looks finished. |

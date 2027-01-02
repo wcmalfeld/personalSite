@@ -12,7 +12,7 @@ categories: [Education, Action Sports]
 startDate: Mar 2024
 endDate: Jun 2026
 featured: true
-order: 3
+order: 4
 coverImage: mountains-at-sunset.webp
 coverAlt: Jagged mountains glowing pink at sunset above a hillside town
 visibility: public
