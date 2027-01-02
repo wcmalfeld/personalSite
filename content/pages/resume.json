@@ -1,7 +1,7 @@
 {
   "summary": "Software engineer and educator. I build web applications and learning tools, and I'm comfortable taking a project from a loosely defined problem to something people use.",
   "current": [
-    { "role": "Founder", "org": "Mathlete MTB", "note": "Math and physics learning platform and coaching built around mountain biking.", "link": "work/mathlete-mtb/" },
+    { "role": "Software developer, client project", "org": "World Class Academy Math Program", "note": "Math and physics learning platform and coaching built around mountain biking, in use at World Class Academy. Founded as Mathlete MTB.", "link": "work/mathlete-mtb/" },
     { "role": "Software developer, client project", "org": "University Bicycles", "note": "Employee-training and product-discovery web app.", "link": "work/university-bicycles/" }
   ],
   "experience": [

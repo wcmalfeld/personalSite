@@ -32,8 +32,8 @@ From 2024 to 2026 I taught math and physics at [World Class Academy](../work/wor
 
 I kept that work up through a stretch of cancer treatment. It taught me a lot about staying calm, solving the problem in front of me, and taking care of the people around me.
 
-## Building something of my own
+## Building something for those students
 
-[Mathlete MTB](../work/mathlete-mtb/) came straight out of that classroom. If a student will happily argue about how fast to hit a jump, they're already doing physics. I wanted to build the thing that meets them there.
+The [World Class Academy Math Program](../work/mathlete-mtb/) came straight out of that classroom. If a student will happily argue about how fast to hit a jump, they're already doing physics. I wanted to build the thing that meets them there. The academy's students and teachers use it now.
 
 These days I split my time between that, software for clients, and a steady supply of [experiments](../work/?type=experiments). I also write a little, in [Field Notes](../writing/).

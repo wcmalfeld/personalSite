@@ -326,7 +326,7 @@ ${about.html}
 ${contactBand(site, home)}`;
   return layout(site, {
     root, path: 'about/', title: `About — ${site.author}`, active: 'about:page', content, source: 'content/pages/about.md',
-    description: 'How Will Malfeld got from BMX to computer science to teaching math and physics to student-athletes, and why he started Mathlete MTB.',
+    description: 'How Will Malfeld got from BMX to computer science to teaching math and physics to student-athletes, and why he built a math program for World Class Academy.',
   });
 }
 
